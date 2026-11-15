@@ -7,7 +7,6 @@
 +  INITIAL VERSION : 1.0.0.0
 +  **********************************************************************************************************************************
 +  VERSION NO   UPDATED BY       UPDATED ON       REASON FOR CHANGE
-+  1.0.0.2	    Apurva Shukla    21 june 2018     to make  invoice form and to date configurable 
 +  1.0.0.3	    Ravi      	     27 jun 2018      Changes for invoice issue. bug id 59830 
 +  1.0.0.4	    Apurva Shukla    02 july 2018     UAT bugId-59890 & 59972 
 +  1.0.0.5	    Apurva Shukla  	 14 aug 2018      consolidate invoice CR
