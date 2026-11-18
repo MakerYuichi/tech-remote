@@ -7,7 +7,6 @@
 +  INITIAL VERSION : 1.0.0.0
 +  **********************************************************************************************************************************
 +  VERSION NO   UPDATED BY       UPDATED ON       REASON FOR CHANGE
-+  1.0.0.3	    Ravi      	     27 jun 2018      Changes for invoice issue. bug id 59830 
 +  1.0.0.4	    Apurva Shukla    02 july 2018     UAT bugId-59890 & 59972 
 +  1.0.0.5	    Apurva Shukla  	 14 aug 2018      consolidate invoice CR
 +  1.0.0.6	    Apurva Shukla  	 20 aug 2018      consolidate invoice report
