@@ -7,7 +7,6 @@
 +  INITIAL VERSION : 1.0.0.0
 +  **********************************************************************************************************************************
 +  VERSION NO   UPDATED BY       UPDATED ON       REASON FOR CHANGE
-+  1.0.0.4	    Apurva Shukla    02 july 2018     UAT bugId-59890 & 59972 
 +  1.0.0.5	    Apurva Shukla  	 14 aug 2018      consolidate invoice CR
 +  1.0.0.6	    Apurva Shukla  	 20 aug 2018      consolidate invoice report
 +  1.0.0.7	    Apurva Shukla  	 27 aug 2018      null showing in dueType dependent
