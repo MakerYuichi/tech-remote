@@ -1513,6 +1513,25 @@
 		  		
 			  </logic:notEmpty>
 				  //end 1.0.0.9
+				  
+				  //start 1.0.0.24
+				  <logic:notEmpty name="userType">
+				  		<logic:notEqual name="userType" value="MKT">
+				  			// non-MKT users: disable all editable MLA fields
+				  			if(document.getElementById("mlaDate")) document.getElementById("mlaDate").disabled = true;
+				  			if(document.getElementById("fixedProRataAmount")) document.getElementById("fixedProRataAmount").disabled = true;
+				  			if(document.getElementById("mlaSpecialConditions")) document.getElementById("mlaSpecialConditions").disabled = true;
+				  			if(document.getElementById("authorizedPersonLessee")) document.getElementById("authorizedPersonLessee").disabled = true;
+				  			if(document.getElementById("authorizedPersonLessor")) document.getElementById("authorizedPersonLessor").disabled = true;
+				  		</logic:notEqual>
+				  		<logic:equal name="userType" value="MKT">
+				  			// MKT user: MLA Date editable state driven by losConstants.properties key los.creditDecision.mlaDate.editable
+				  			if(mlaDateEditable !== 'Y'){
+				  				if(document.getElementById("mlaDate")) document.getElementById("mlaDate").disabled = true;
+				  			}
+				  		</logic:equal>
+				  </logic:notEmpty>
+				  //end 1.0.0.24
 			  
 			}
 			/*End code on 16-01-2012*/
