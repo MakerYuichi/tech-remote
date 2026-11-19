@@ -123,11 +123,11 @@
 	//1.0.0.17 end
 	
 	// 1.0.0.37 start - MLA section asset category config
-	// Comma-separated list of asset category IDs configured in losConstants.properties (key: los.creditDecision.mlaSection.assetCategoryIds)
-	var mlaSectionAssetCatStr = '<bean:message bundle="losConstants" key="los.creditDecision.mlaSection.assetCategoryIds"/>';
+	// Comma-separated list of asset category IDs configured in losApplicationResource.properties (key: los.creditDecision.mlaSection.assetCategoryIds)
+	var mlaSectionAssetCatStr = '<bean:message bundle="losApplicationResource" key="los.creditDecision.mlaSection.assetCategoryIds"/>';
 	var mlaSectionAssetCatArr = mlaSectionAssetCatStr.split(",");
-	// MLA Date editability config (losConstants.properties key: los.creditDecision.mlaDate.editable) Y=editable, N=disabled
-	var mlaDateEditable = '<bean:message bundle="losConstants" key="los.creditDecision.mlaDate.editable"/>';
+	// MLA Date editability config (losApplicationResource.properties key: los.creditDecision.mlaDate.editable) Y=editable, N=disabled
+	var mlaDateEditable = '<bean:message bundle="losApplicationResource" key="los.creditDecision.mlaDate.editable"/>';
 	// 1.0.0.37 end
 	
 	//start 1.0.0.33
@@ -406,9 +406,9 @@ basePath =basePath+path+"/";
 				$scope.checkTrfCase = JSON.parse(loc_staticInfo).PC_STATIC_INFO_DATA[0].TRANSFER_DM_CODE !=null ? true:false ;
 				
 				// 1.0.0.37 start
-				// showMlaSection is driven by losConstants.properties key: los.creditDecision.mlaSection.assetCategoryIds
+				// showMlaSection is driven by losApplicationResource.properties key: los.creditDecision.mlaSection.assetCategoryIds
 				$scope.showMlaSection = mlaSectionAssetCatArr.indexOf($scope.asset_catagory) !== -1;
-				// mlaDateEditable driven by losConstants.properties key: los.creditDecision.mlaDate.editable
+				// mlaDateEditable driven by losApplicationResource.properties key: los.creditDecision.mlaDate.editable
 				$scope.mlaDateEditable = (mlaDateEditable === 'Y');
 				// 1.0.0.37 end
 				
@@ -1706,7 +1706,7 @@ basePath =basePath+path+"/";
 							<!-- add end 1.0.0.20 -->
 							
 							<!-- add start 1.0.0.37 MLA Agreement Information -->
-							<!-- Visible for asset categories listed in losConstants.properties key: los.creditDecision.mlaSection.assetCategoryIds
+							<!-- Visible for asset categories listed in losApplicationResource.properties key: los.creditDecision.mlaSection.assetCategoryIds
 							     Currently: Equipment (1000000003). To enable for additional asset categories, append the ID to that config key. -->
 							<fieldset ng-show="showMlaSection">
 							<div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" id="mlaSectionDiv">
@@ -1722,7 +1722,7 @@ basePath =basePath+path+"/";
 									<html:text property="mlaNumber" styleId="mlaNumber" readonly="true" style="width:160px;" />
 								</div>
 								
-								<!-- MLA Date: disable/enable controlled by losConstants.properties key los.creditDecision.mlaDate.editable -->
+								<!-- MLA Date: disable/enable controlled by losApplicationResource.properties key los.creditDecision.mlaDate.editable -->
 								<div class="col-lg-2 col-md-2 col-sm-3 col-xs-6">
 									<bean:message bundle="losApplicationResource" key="los.creditDecision.mlaDate" /><span style="color:red;">*</span>
 								</div>
