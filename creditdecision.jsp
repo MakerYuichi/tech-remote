@@ -1727,9 +1727,7 @@ basePath =basePath+path+"/";
 									<bean:message bundle="losApplicationResource" key="los.creditDecision.mlaDate" /><span style="color:red;">*</span>
 								</div>
 								<div class="col-lg-2 col-md-2 col-sm-3 col-xs-6">
-									<html:text property="mlaDate" styleId="mlaDate"
-										style="width:160px;"
-										ng-attr-readonly="{{!mlaDateEditable || userType!='MKT' ? 'readonly' : undefined}}" />
+									<html:text property="mlaDate" styleId="mlaDate" style="width:160px;" />
 								</div>
 								
 								<!-- Fixed Pro-rata Amount: editable by MKT only -->
@@ -1737,10 +1735,7 @@ basePath =basePath+path+"/";
 									<bean:message bundle="losApplicationResource" key="los.creditDecision.fixedProRataAmount" />
 								</div>
 								<div class="col-lg-2 col-md-2 col-sm-3 col-xs-6">
-									<html:text property="fixedProRataAmount" styleId="fixedProRataAmount"
-										style="width:160px; text-align:right;"
-										ng-attr-readonly="{{userType!='MKT' ? 'readonly' : undefined}}"
-										onkeypress="return isValidNumber(event);" />
+									<html:text property="fixedProRataAmount" styleId="fixedProRataAmount" style="width:160px; text-align:right;" onkeypress="return isValidNumber(event);" />
 								</div>
 								
 								<!-- Interim Rent Amount: always auto-populated from inflow, always read-only -->
@@ -1748,8 +1743,7 @@ basePath =basePath+path+"/";
 									<bean:message bundle="losApplicationResource" key="los.creditDecision.interimRentAmount" />
 								</div>
 								<div class="col-lg-2 col-md-2 col-sm-3 col-xs-6">
-									<html:text property="interimRentAmount" styleId="interimRentAmount"
-										readonly="true" style="width:160px; text-align:right;" />
+									<html:text property="interimRentAmount" styleId="interimRentAmount" readonly="true" style="width:160px; text-align:right;" />
 								</div>
 								
 								<!-- Special Conditions: editable by MKT only -->
@@ -1757,9 +1751,7 @@ basePath =basePath+path+"/";
 									<bean:message bundle="losApplicationResource" key="los.creditDecision.specialConditions" />
 								</div>
 								<div class="col-lg-10 col-md-10 col-sm-9 col-xs-6">
-									<html:textarea property="mlaSpecialConditions" styleId="mlaSpecialConditions"
-										rows="3" cols="80"
-										ng-attr-readonly="{{userType!='MKT' ? 'readonly' : undefined}}" />
+									<html:textarea property="mlaSpecialConditions" styleId="mlaSpecialConditions" rows="3" cols="80" />
 								</div>
 								
 								<!-- Authorized Person (Lessee): editable by MKT only -->
@@ -1767,9 +1759,7 @@ basePath =basePath+path+"/";
 									<bean:message bundle="losApplicationResource" key="los.creditDecision.authorizedPersonLessee" /><span style="color:red;">*</span>
 								</div>
 								<div class="col-lg-2 col-md-2 col-sm-3 col-xs-6">
-									<html:text property="authorizedPersonLessee" styleId="authorizedPersonLessee"
-										style="width:160px;" maxlength="100"
-										ng-attr-readonly="{{userType!='MKT' ? 'readonly' : undefined}}" />
+									<html:text property="authorizedPersonLessee" styleId="authorizedPersonLessee" style="width:160px;" maxlength="100" />
 								</div>
 								
 								<!-- Authorized Person (Lessor): editable by MKT only -->
@@ -1777,9 +1767,7 @@ basePath =basePath+path+"/";
 									<bean:message bundle="losApplicationResource" key="los.creditDecision.authorizedPersonLessor" /><span style="color:red;">*</span>
 								</div>
 								<div class="col-lg-2 col-md-2 col-sm-3 col-xs-6">
-									<html:text property="authorizedPersonLessor" styleId="authorizedPersonLessor"
-										style="width:160px;" maxlength="100"
-										ng-attr-readonly="{{userType!='MKT' ? 'readonly' : undefined}}" />
+									<html:text property="authorizedPersonLessor" styleId="authorizedPersonLessor" style="width:160px;" maxlength="100" />
 								</div>
 								
 								<!-- hidden field to pass MLA record id on save -->
