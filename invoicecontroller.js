@@ -7,7 +7,6 @@
 +  INITIAL VERSION : 1.0.0.0
 +  **********************************************************************************************************************************
 +  VERSION NO   UPDATED BY       UPDATED ON       REASON FOR CHANGE
-+  1.0.0.6	    Apurva Shukla  	 20 aug 2018      consolidate invoice report
 +  1.0.0.7	    Apurva Shukla  	 27 aug 2018      null showing in dueType dependent
 +  1.0.0.8	    Apurva Shukla  	 03 sep 2018      consolidated invoice radio enable after successfully generation of batch
 +  1.0.0.9	    Apurva Shukla  	 01 oct 2018      changes made for consolidated invoice
