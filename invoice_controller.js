@@ -7,7 +7,6 @@
 +  INITIAL VERSION : 1.0.0.0
 +  **********************************************************************************************************************************
 +  VERSION NO   UPDATED BY       UPDATED ON       REASON FOR CHANGE
-+  1.0.0.8	    Apurva Shukla  	 03 sep 2018      consolidated invoice radio enable after successfully generation of batch
 +  1.0.0.9	    Apurva Shukla  	 01 oct 2018      changes made for consolidated invoice
 +  1.0.0.10	    Apurva Shukla  	 15 oct 2018      Changes for invoice CR cancel single invoice and some other changes
    1.0.0.11		Nishant Bansal	 31-Oct-2018	  Reconcilation Report
