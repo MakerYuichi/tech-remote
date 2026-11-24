@@ -7,7 +7,6 @@
 +  INITIAL VERSION : 1.0.0.0
 +  **********************************************************************************************************************************
 +  VERSION NO   UPDATED BY       UPDATED ON       REASON FOR CHANGE
-   1.0.0.11		Nishant Bansal	 31-Oct-2018	  Reconcilation Report
    1.0.0.12	    Apurva shukla    12-Nov-2018	  chages for convert radio into combo
    1.0.0.13	    Apurva shukla    16-Nov-2018	  check box in check on check issue
    1.0.0.14	    Apurva shukla    20-Nov-2018	  adding batch id in search string as for rashmi
