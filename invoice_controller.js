@@ -7,7 +7,6 @@
 +  INITIAL VERSION : 1.0.0.0
 +  **********************************************************************************************************************************
 +  VERSION NO   UPDATED BY       UPDATED ON       REASON FOR CHANGE
-   1.0.0.14	    Apurva shukla    20-Nov-2018	  adding batch id in search string as for rashmi
    1.0.0.15	    Apurva shukla    03-DEC-2018	  changes made for add to batch cross record status going 
    1.0.0.16		Sunny Pathak	 09-Dec-2019	  changes made for invoice search string ass add to batch was not working
    1.0.0.17		Sunny Pathak	 19-Dec-2019	  Added selAllInv flag in addToBatch search string
