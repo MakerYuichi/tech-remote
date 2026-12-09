@@ -5,7 +5,6 @@
 +  INITIAL VERSION : 1.0.0.0
 +  **********************************************************************************************************************************
 +  VERSION NO   UPDATED BY       UPDATED ON       REASON FOR CHANGE
-   1.0.0.24		Sanchi Agarwal	 12-Nov-2026	Disable manual invoice generation via config flag
  **********************************************************************************************************************************
 -->*/
 var app = angular.module('invoiceDetailsApp', []);
