@@ -1,5 +1,4 @@
 /*<!--+  File NAME 	: invoice_controller.js
-+  VERSION NO   UPDATED BY       UPDATED ON       REASON FOR CHANGE
  **********************************************************************************************************************************
 -->*/
 var app = angular.module('invoiceDetailsApp', []);
