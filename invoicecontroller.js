@@ -2,7 +2,6 @@
 
 
 +  CREATED BY	: 
-+  CREATION DATE	: 
 +  INITIAL VERSION : 1.0.0.0
 +  **********************************************************************************************************************************
 +  VERSION NO   UPDATED BY       UPDATED ON       REASON FOR CHANGE
