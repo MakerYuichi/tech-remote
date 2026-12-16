@@ -3,7 +3,6 @@
 
 +  CREATED BY	: 
 +  INITIAL VERSION : 1.0.0.0
-+  **********************************************************************************************************************************
 +  VERSION NO   UPDATED BY       UPDATED ON       REASON FOR CHANGE
    1.0.0.19     Ravi Kumar       07-Sep-2020      changes releated to e invoicing
    1.0.0.20     Viplou Dhali     07-Jul-2022     Validation on DueType
