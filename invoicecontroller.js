@@ -1,6 +1,5 @@
 /*<!--+  File NAME 	: invoice_controller.js
 
-
 +  CREATED BY	: 
    1.0.0.22		Hemant Kumar	 30-Apr-2025	 Bug 147435: System is allowing user to click on invoice search multiple times which is impacting the system performance
    1.0.0.23		Sanchi Agarwal	 07-Oct-2026	 Batch upload buttons disabled based on BATCH_UPLOAD_ENABLE_FLAG when in Print mode
