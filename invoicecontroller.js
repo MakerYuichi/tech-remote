@@ -1,4 +1,3 @@
-/*<!--+  File NAME 	: invoice_controller.js
 
 +  CREATED BY	: 
    1.0.0.22		Hemant Kumar	 30-Apr-2025	 Bug 147435: System is allowing user to click on invoice search multiple times which is impacting the system performance
