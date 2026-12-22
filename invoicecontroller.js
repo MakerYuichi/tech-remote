@@ -1,5 +1,4 @@
-1.0.0.23		Sanchi Agarwal	 07-Oct-2026	 Batch upload buttons disabled based on BATCH_UPLOAD_ENABLE_FLAG when in Print mode
- **********************************************************************************************************************************
+**********************************************************************************************************************************
 -->*/
 var app = angular.module('invoiceDetailsApp', []);
 app.controller('invoiceDetailsCtrl', function($scope, $http,$filter, $window,$rootScope,$location) {
