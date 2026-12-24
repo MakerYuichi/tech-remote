@@ -1,4 +1,4 @@
-**********************************************************************************************************************************
+
 -->*/
 var app = angular.module('invoiceDetailsApp', []);
 app.controller('invoiceDetailsCtrl', function($scope, $http,$filter, $window,$rootScope,$location) {
