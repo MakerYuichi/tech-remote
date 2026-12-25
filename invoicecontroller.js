@@ -1,4 +1,3 @@
-var app = angular.module('invoiceDetailsApp', []);
 app.controller('invoiceDetailsCtrl', function($scope, $http,$filter, $window,$rootScope,$location) {
 	$scope.changeFlag="N";
 	$scope.searchedDueType=""; //1.0.0.20
