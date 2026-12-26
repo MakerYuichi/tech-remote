@@ -1,5 +1,4 @@
-$scope.changeFlag="N";
-	$scope.searchedDueType=""; //1.0.0.20
+$scope.searchedDueType=""; //1.0.0.20
 	$scope.quotationList= null;
 	$scope.printCheckboxEnableFlag = printCheckboxEnableFlag;
 	$scope.batchUploadEnableFlag = batchUploadEnableFlag;
