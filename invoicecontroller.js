@@ -1,5 +1,4 @@
-app.controller('invoiceDetailsCtrl', function($scope, $http,$filter, $window,$rootScope,$location) {
-	$scope.changeFlag="N";
+$scope.changeFlag="N";
 	$scope.searchedDueType=""; //1.0.0.20
 	$scope.quotationList= null;
 	$scope.printCheckboxEnableFlag = printCheckboxEnableFlag;
