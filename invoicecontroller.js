@@ -1,5 +1,4 @@
-$scope.searchedDueType=""; //1.0.0.20
-	$scope.printCheckboxEnableFlag = printCheckboxEnableFlag;
+$scope.printCheckboxEnableFlag = printCheckboxEnableFlag;
 	$scope.batchUploadEnableFlag = batchUploadEnableFlag;
 
 	 $scope.chargeTypeObject = mastersListObj.chargeTypeMaster;
