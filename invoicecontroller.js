@@ -1,5 +1,4 @@
-$scope.printCheckboxEnableFlag = printCheckboxEnableFlag;
-	$scope.batchUploadEnableFlag = batchUploadEnableFlag;
+$scope.batchUploadEnableFlag = batchUploadEnableFlag;
 
 	 $scope.chargeTypeObject = mastersListObj.chargeTypeMaster;
 	 
