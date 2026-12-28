@@ -1,5 +1,3 @@
-$scope.batchUploadEnableFlag = batchUploadEnableFlag;
-
 	 $scope.chargeTypeObject = mastersListObj.chargeTypeMaster;
 	 
 	 $scope.dueTypeObject = mastersListObj.dueTypeMaster; //1.0.0.5
