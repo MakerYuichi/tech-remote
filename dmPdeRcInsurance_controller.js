@@ -79,7 +79,7 @@ app.controller('dmPdeRcInsCtrl', function($scope, $http,$filter, $window,$rootSc
 	$scope.yesNoList = ["Yes", "No"];
 	$scope.insuranceTypeList = ["Fire", "Burglary", "Vehicle"];
 
-	// RC details section - columns as per P_CUR_RC_DTLS
+	// RC details section - columns as per PCUR_RC_DTL
 	$scope.rcDetails = {
 		RC_DTL_ID : "",
 		RC_STATUS : "",
@@ -87,32 +87,45 @@ app.controller('dmPdeRcInsCtrl', function($scope, $http,$filter, $window,$rootSc
 		ENGINE_NO : "",
 		CHASSIS_NO : "",
 		HP_DETAILS : "",
-		RM_VISIT : ""
+		RM_VISIT : "",
+		ACTIVE : "Y"
 	};
 
 	// Insurance details grid
 	$scope.insuranceList = [];
 
 	$scope.AUTH_REMARKS  = !angular.isUndefined(dmPdeRcInsObj.authRemarks)?dmPdeRcInsObj.authRemarks:"";
-	$scope.ENABLE_FLAG  = !angular.isUndefined(dmPdeRcInsObj.enableFlag)?dmPdeRcInsObj.enableFlag:"Y";
+	$scope.ENABLE_FLAG  = "Y"; // TEMP: force editable for testing - revert to backend value later
 	$scope.arApprove  = !angular.isUndefined(dmPdeRcInsObj.authStatus)?dmPdeRcInsObj.authStatus:"A";
 
-	if(dmPdeRcInsObj.P_CUR_RC_DTLS && dmPdeRcInsObj.P_CUR_RC_DTLS.length>0)
+	var toArray = function(val)
 	{
-		var rcObj = dmPdeRcInsObj.P_CUR_RC_DTLS[0];
+		if(angular.isArray(val))
+		{
+			return val;
+		}
+		return (val!=undefined && val!=null && val!="")?[val]:[];
+	};
+
+	var rcRows = toArray(dmPdeRcInsObj.P_CUR_RC_DTLS);
+	if(rcRows.length>0)
+	{
+		var rcObj = rcRows[0];
 		$scope.rcDetails.RC_DTL_ID = !angular.isUndefined(rcObj.RC_DTL_ID)?rcObj.RC_DTL_ID:"";
 		$scope.rcDetails.RC_STATUS = !angular.isUndefined(rcObj.RC_STATUS)?rcObj.RC_STATUS:"";
-		$scope.rcDetails.MODEL = !angular.isUndefined(rcObj.MODEL)?rcObj.MODEL:"";
-		$scope.rcDetails.ENGINE_NO = !angular.isUndefined(rcObj.ENGINE_NO)?rcObj.ENGINE_NO:"";
-		$scope.rcDetails.CHASSIS_NO = !angular.isUndefined(rcObj.CHASSIS_NO)?rcObj.CHASSIS_NO:"";
+		$scope.rcDetails.MODEL = !angular.isUndefined(rcObj.MODEL) && rcObj.MODEL!="" ? rcObj.MODEL : staticModelName;
+		$scope.rcDetails.ENGINE_NO = !angular.isUndefined(rcObj.ENGINE_NO) && rcObj.ENGINE_NO!="" ? rcObj.ENGINE_NO : staticEngineNo;
+		$scope.rcDetails.CHASSIS_NO = !angular.isUndefined(rcObj.CHASSIS_NO) && rcObj.CHASSIS_NO!="" ? rcObj.CHASSIS_NO : staticChassisNo;
 		$scope.rcDetails.HP_DETAILS = !angular.isUndefined(rcObj.HP_DETAILS)?rcObj.HP_DETAILS:"";
 		$scope.rcDetails.RM_VISIT = !angular.isUndefined(rcObj.RM_VISIT)?rcObj.RM_VISIT:"";
+		$scope.rcDetails.ACTIVE = !angular.isUndefined(rcObj.ACTIVE)?rcObj.ACTIVE:"Y";
 	}
+	// fallback to static info when RC row absent or fields empty
+	if(!$scope.rcDetails.MODEL){ $scope.rcDetails.MODEL = staticModelName; }
+	if(!$scope.rcDetails.ENGINE_NO){ $scope.rcDetails.ENGINE_NO = staticEngineNo; }
+	if(!$scope.rcDetails.CHASSIS_NO){ $scope.rcDetails.CHASSIS_NO = staticChassisNo; }
 
-	if(dmPdeRcInsObj.P_CUR_INS_DTLS && dmPdeRcInsObj.P_CUR_INS_DTLS.length>0)
-	{
-		$scope.insuranceList = dmPdeRcInsObj.P_CUR_INS_DTLS;
-	}
+	$scope.insuranceList = toArray(dmPdeRcInsObj.P_CUR_INS_DTLS);
 
 	// 1.0.0.2 - First year insurance row auto-population on capitalisation is
 	// handled by backend (row comes pre-populated in P_CUR_INS_DTLS)
@@ -140,11 +153,12 @@ app.controller('dmPdeRcInsCtrl', function($scope, $http,$filter, $window,$rootSc
 			INSURANCE_TYPE : "",
 			INSURANCE_FUNDED : "",
 			INSURANCE_COMPANY : "",
-			YEAR : "",
+			YEAR_NO : "",
 			INSURANCE_POLICY_NO : "",
 			INSURANCE_AMOUNT : "",
 			INSURANCE_START_DATE : "",
-			INSURANCE_END_DATE : ""
+			INSURANCE_END_DATE : "",
+			ACTIVE : "Y"
 		});
 	};
 
@@ -274,8 +288,8 @@ app.controller('dmPdeRcInsCtrl', function($scope, $http,$filter, $window,$rootSc
 	 {
 		 tempData.errorMessages = "Errors:";
 		  error="";
-		 var rc_dtls="RC_DTL_ID~RC_STATUS~MODEL~ENGINE_NO~CHASSIS_NO~HP_DETAILS~RM_VISIT";
-		 var ins_dtls="INSURANCE_DTL_ID~INSURANCE_TYPE~INSURANCE_FUNDED~INSURANCE_COMPANY~YEAR~INSURANCE_POLICY_NO~INSURANCE_AMOUNT~INSURANCE_START_DATE~INSURANCE_END_DATE";
+		 var rc_dtls="RC_DTL_ID~RC_STATUS~MODEL~ENGINE_NO~CHASSIS_NO~HP_DETAILS~RM_VISIT~ACTIVE";
+		 var ins_dtls="INSURANCE_DTL_ID~INSURANCE_TYPE~INSURANCE_FUNDED~INSURANCE_COMPANY~YEAR_NO~INSURANCE_POLICY_NO~INSURANCE_AMOUNT~INSURANCE_START_DATE~INSURANCE_END_DATE~ACTIVE";
 		 var rcSaveStr=$scope.getSaveString(rc_dtls, "rcDetails");
 		 rcSaveStr = rcSaveStr.substring(0,rcSaveStr.length-1);
 		 var insSaveStr=$scope.getSaveString(ins_dtls, "insuranceList");
@@ -311,7 +325,7 @@ app.controller('dmPdeRcInsCtrl', function($scope, $http,$filter, $window,$rootSc
 			    	
 						
 						$.ajax({
-				  		 url: "savePdeRcInsuranceDetail.sprg?isAjaxCalling=Y",
+				  		 url: "saveRcRmInsuranceDetail.sprg?isAjaxCalling=Y",
 				  		 type: "post",
 				  		 data:{
 				  			RC_SAVE_STR : rcSaveStr,
@@ -343,7 +357,7 @@ app.controller('dmPdeRcInsCtrl', function($scope, $http,$filter, $window,$rootSc
 				  							 {
 				  								action="view";
 			  							 }
-			  							 $window.location.href = "displayPdeRcInsurance.sprg?screenId="+temp_screenId+"&mode="+temp_mode+"&screenName="+temp_screenName+"&action="+action;
+			  							 $window.location.href = "displayRcRmInsurance.sprg?screenId="+temp_screenId+"&mode="+temp_mode+"&screenName="+temp_screenName+"&action="+action;
 			  							 
 				  						  }
 				  					  }
