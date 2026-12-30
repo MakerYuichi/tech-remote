@@ -15,7 +15,7 @@
    1.0.0.7		Himanshu			 06-May-2021	 Vro product scheme n sub scheme made dependent	
    1.0.0.8		Jagannath			 26-Aug-2021	 CR - Add new tab for dealer payment under pde section
    1.0.0.9		Ravi Shankar		 28-Dec-2023	 FORECLOSURE updating issue after change in penalty
-  1.0.0.10	  Sanchi Agarwal	 29-Dec-2026	 RC, RM and Insurance details screen under DM PDE
+  1.0.0.10	    Sanchi Agarwal		 29-Dec-2026	 RC, RM and Insurance details screen under DM PDE
 +  **********************************************************************************************************************************
  */
 package qc.lms.controller.action;
