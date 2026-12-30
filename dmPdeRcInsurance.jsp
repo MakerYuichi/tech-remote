@@ -159,54 +159,54 @@ var authMode='<bean:write name ="activityInfo" property="activityMode"/>';
 		<div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
 			<div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" name="scrolltable" style="height: 250px; overflow: auto;">
 				<table style="width: 100% !important;">
-					<tr valign="top" class="list_header">	
-						<td ><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.insuranceType"/></td>
-						<td ><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.insuranceFunded"/></td>
-						<td ><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.insuranceCompany"/></td>
-						<td ><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.year"/></td>
-						<td ><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.policyNo"/></td>
-						<td ><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.insuranceAmount"/></td>
-						<td ><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.startDate"/></td>
-						<td ><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.endDate"/></td>
-						<td ><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.policyDocument"/></td>
+					<tr valign="top" class="list_header">
+						<td style="padding:4px;"><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.insuranceType"/></td>
+						<td style="padding:4px;"><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.insuranceFunded"/></td>
+						<td style="padding:4px;"><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.insuranceCompany"/></td>
+						<td style="padding:4px;width:8%;"><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.year"/></td>
+						<td style="padding:4px;"><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.policyNo"/></td>
+						<td style="padding:4px;"><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.insuranceAmount"/></td>
+						<td style="padding:4px;"><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.startDate"/></td>
+						<td style="padding:4px;"><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.endDate"/></td>
+						<td style="padding:4px;"><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.policyDocument"/></td>
 					</tr>
-					
+
 					<tr ng-repeat="itr_insObj in insuranceList">
-					   <td>
+					   <td style="padding:4px;">
 						   <select id="INSURANCE_TYPE{{$index}}" ng-model="itr_insObj.INSURANCE_TYPE" style="background-color:#ebf3ff;">
 								<option value=""><bean:message bundle="losApplicationResource" key="los.common.select" /></option>
 								<option ng-repeat="value in insuranceTypeList" value="{{value}}">{{value}}</option>
 							</select>
 					   </td>
-					   <td>
+					   <td style="padding:4px;">
 						   <select id="INSURANCE_FUNDED{{$index}}" ng-model="itr_insObj.INSURANCE_FUNDED" style="background-color:#ebf3ff;">
 								<option value=""><bean:message bundle="losApplicationResource" key="los.common.select" /></option>
 								<option ng-repeat="value in yesNoList" value="{{value}}">{{value}}</option>
 							</select>
 					   </td>
-					   <td><input type="text" id="INSURANCE_COMPANY{{$index}}" ng-model="itr_insObj.INSURANCE_COMPANY" maxlength="100"/></td>
-					   <td><input type="text" id="YEAR{{$index}}" ng-model="itr_insObj.YEAR" maxlength="4" onkeypress="return ((event.keyCode>47 && event.keyCode<58))"/></td>
-					   <td><input type="text" id="INSURANCE_POLICY_NO{{$index}}" ng-model="itr_insObj.INSURANCE_POLICY_NO" maxlength="50"/></td>
-					   <td><input type="text" id="INSURANCE_AMOUNT{{$index}}" ng-model="itr_insObj.INSURANCE_AMOUNT" onkeypress="return ( (event.charCode >= 48 && event.charCode <= 57) || event.charCode == 46 )"/></td>
-					   <td>
-						   <input type="text" id="INSURANCE_START_DATE{{$index}}" ng-model="itr_insObj.INSURANCE_START_DATE" maxlength="20" onblur="javascript:checkDateFormat(this,'INSURANCE START DATE');" placeholder="DD-MON-YYYY" />  
-						   <a href='#' style="text-decoration: none" ng-click="getDateCalender('INSURANCE_START_DATE',$index)" 
+					   <td style="padding:4px;"><input type="text" id="INSURANCE_COMPANY{{$index}}" ng-model="itr_insObj.INSURANCE_COMPANY" maxlength="100"/></td>
+					   <td style="padding:4px;"><input type="text" id="YEAR{{$index}}" ng-model="itr_insObj.YEAR" maxlength="4" style="width:60px;" onkeypress="return ((event.keyCode>47 && event.keyCode<58))"/></td>
+					   <td style="padding:4px;"><input type="text" id="INSURANCE_POLICY_NO{{$index}}" ng-model="itr_insObj.INSURANCE_POLICY_NO" maxlength="50"/></td>
+					   <td style="padding:4px;"><input type="text" id="INSURANCE_AMOUNT{{$index}}" ng-model="itr_insObj.INSURANCE_AMOUNT" onkeypress="return ( (event.charCode >= 48 && event.charCode <= 57) || event.charCode == 46 )"/></td>
+					   <td style="padding:4px;">
+						   <input type="text" id="INSURANCE_START_DATE{{$index}}" ng-model="itr_insObj.INSURANCE_START_DATE" maxlength="20" onblur="javascript:checkDateFormat(this,'INSURANCE START DATE');" placeholder="DD-MON-YYYY" />
+						   <a href='#' style="text-decoration: none" ng-click="getDateCalender('INSURANCE_START_DATE',$index)"
 						   NAME="INSURANCE_START_DATE_link" ID="INSURANCE_START_DATE_link" title='Calendar' style="text-decoration: none"> <i class="fa fa-calendar" aria-hidden="true" style="margin-top: 6px;" ></i>
 						   </a>
 					   </td>
-					   <td>
-						   <input type="text" id="INSURANCE_END_DATE{{$index}}" ng-model="itr_insObj.INSURANCE_END_DATE" maxlength="20" onblur="javascript:checkDateFormat(this,'INSURANCE END DATE');" placeholder="DD-MON-YYYY" />  
-						   <a href='#' style="text-decoration: none" ng-click="getDateCalender('INSURANCE_END_DATE',$index)" 
+					   <td style="padding:4px;">
+						   <input type="text" id="INSURANCE_END_DATE{{$index}}" ng-model="itr_insObj.INSURANCE_END_DATE" maxlength="20" onblur="javascript:checkDateFormat(this,'INSURANCE END DATE');" placeholder="DD-MON-YYYY" />
+						   <a href='#' style="text-decoration: none" ng-click="getDateCalender('INSURANCE_END_DATE',$index)"
 						   NAME="INSURANCE_END_DATE_link" ID="INSURANCE_END_DATE_link" title='Calendar' style="text-decoration: none"> <i class="fa fa-calendar" aria-hidden="true" style="margin-top: 6px;" ></i>
 						   </a>
 					   </td>
-					   <td>
+					   <td style="padding:4px;">
 						   <!-- 1.0.0.1 Document upload/download to be integrated pending confirmation -->
 						   <input type="button" value="UPLOAD" class="btn btn-primary btn-sm" disabled style="margin-right:3px;" />
 						   <input type="button" value="DOWNLOAD" class="btn btn-primary btn-sm" disabled />
 					   </td>
 					</tr>
-				</table>	
+				</table>
 			</div>
 		</div>
 		
