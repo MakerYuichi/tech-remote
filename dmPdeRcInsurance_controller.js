@@ -79,90 +79,43 @@ app.controller('dmPdeRcInsCtrl', function($scope, $http,$filter, $window,$rootSc
 	$scope.yesNoList = ["Yes", "No"];
 	$scope.insuranceTypeList = ["Fire", "Burglary", "Vehicle"];
 
-	// RC details section
+	// RC details section - columns as per P_CUR_RC_DTLS
 	$scope.rcDetails = {
+		RC_DTL_ID : "",
 		RC_STATUS : "",
 		MODEL : "",
 		ENGINE_NO : "",
 		CHASSIS_NO : "",
 		HP_DETAILS : "",
-		RM_VISIT : "",
-		RC_DOC_NAME : ""
+		RM_VISIT : ""
 	};
 
 	// Insurance details grid
 	$scope.insuranceList = [];
 
-	// Auto-populated reference details (capitalisation / offline / insurance screen)
-	$scope.autoDtls = {};
-
 	$scope.AUTH_REMARKS  = !angular.isUndefined(dmPdeRcInsObj.authRemarks)?dmPdeRcInsObj.authRemarks:"";
 	$scope.ENABLE_FLAG  = !angular.isUndefined(dmPdeRcInsObj.enableFlag)?dmPdeRcInsObj.enableFlag:"Y";
 	$scope.arApprove  = !angular.isUndefined(dmPdeRcInsObj.authStatus)?dmPdeRcInsObj.authStatus:"A";
 
-	if(dmPdeRcInsObj.P_RC_DTLS && dmPdeRcInsObj.P_RC_DTLS.length>0)
+	if(dmPdeRcInsObj.P_CUR_RC_DTLS && dmPdeRcInsObj.P_CUR_RC_DTLS.length>0)
 	{
-		var rcObj = dmPdeRcInsObj.P_RC_DTLS[0];
+		var rcObj = dmPdeRcInsObj.P_CUR_RC_DTLS[0];
+		$scope.rcDetails.RC_DTL_ID = !angular.isUndefined(rcObj.RC_DTL_ID)?rcObj.RC_DTL_ID:"";
 		$scope.rcDetails.RC_STATUS = !angular.isUndefined(rcObj.RC_STATUS)?rcObj.RC_STATUS:"";
+		$scope.rcDetails.MODEL = !angular.isUndefined(rcObj.MODEL)?rcObj.MODEL:"";
+		$scope.rcDetails.ENGINE_NO = !angular.isUndefined(rcObj.ENGINE_NO)?rcObj.ENGINE_NO:"";
+		$scope.rcDetails.CHASSIS_NO = !angular.isUndefined(rcObj.CHASSIS_NO)?rcObj.CHASSIS_NO:"";
 		$scope.rcDetails.HP_DETAILS = !angular.isUndefined(rcObj.HP_DETAILS)?rcObj.HP_DETAILS:"";
 		$scope.rcDetails.RM_VISIT = !angular.isUndefined(rcObj.RM_VISIT)?rcObj.RM_VISIT:"";
-		$scope.rcDetails.RC_DOC_NAME = !angular.isUndefined(rcObj.RC_DOC_NAME)?rcObj.RC_DOC_NAME:"";
 	}
 
-	if(dmPdeRcInsObj.P_INS_DTLS && dmPdeRcInsObj.P_INS_DTLS.length>0)
+	if(dmPdeRcInsObj.P_CUR_INS_DTLS && dmPdeRcInsObj.P_CUR_INS_DTLS.length>0)
 	{
-		$scope.insuranceList = dmPdeRcInsObj.P_INS_DTLS;
+		$scope.insuranceList = dmPdeRcInsObj.P_CUR_INS_DTLS;
 	}
 
-	if(dmPdeRcInsObj.P_AUTO_DTLS && dmPdeRcInsObj.P_AUTO_DTLS.length>0)
-	{
-		$scope.autoDtls = dmPdeRcInsObj.P_AUTO_DTLS[0];
-	}
-
-	// Auto populate RC read-only fields
-	$scope.rcDetails.MODEL = !angular.isUndefined($scope.autoDtls.MODEL)?$scope.autoDtls.MODEL:"";
-	$scope.rcDetails.ENGINE_NO = !angular.isUndefined($scope.autoDtls.ENGINE_NO)?$scope.autoDtls.ENGINE_NO:"";
-	$scope.rcDetails.CHASSIS_NO = !angular.isUndefined($scope.autoDtls.CHASSIS_NO)?$scope.autoDtls.CHASSIS_NO:"";
-
-	// Auto populate first year insurance details on capitalisation
-	$scope.autoPopulateFirstYearInsurance = function()
-	{
-		if($scope.autoDtls.CAPITALISED_FLAG == 'Y' && $scope.insuranceList.length == 0)
-		{
-			var fundedFlag = "No";
-			var structureVal = "";
-			if(!angular.isUndefined($scope.autoDtls.STRUCTURE_TYPE))
-			{
-				structureVal = $scope.autoDtls.STRUCTURE_TYPE;
-			}
-			else if(!angular.isUndefined($scope.autoDtls.RENTAL_STRUCTURE))
-			{
-				structureVal = $scope.autoDtls.RENTAL_STRUCTURE;
-			}
-			else if(!angular.isUndefined($scope.autoDtls.REPAYMENT_MODE))
-			{
-				structureVal = $scope.autoDtls.REPAYMENT_MODE;
-			}
-			structureVal = (structureVal+"").toUpperCase();
-			if(structureVal.indexOf("RENTAL") != -1 || structureVal.indexOf("OPE") != -1)
-			{
-				fundedFlag = "Yes";
-			}
-
-			$scope.insuranceList.push({
-				INS_ID : "",
-				INSURANCE_TYPE : "",
-				INSURANCE_FUNDED : fundedFlag,
-				INSURANCE_COMPANY : !angular.isUndefined($scope.autoDtls.INS_COMPANY)?$scope.autoDtls.INS_COMPANY:"",
-				INSURANCE_POLICY_NO : !angular.isUndefined($scope.autoDtls.INS_POLICY_NO)?$scope.autoDtls.INS_POLICY_NO:"",
-				INSURANCE_AMOUNT : !angular.isUndefined($scope.autoDtls.INS_PREM_AMNT)?$scope.autoDtls.INS_PREM_AMNT:"",
-				INSURANCE_START_DT : !angular.isUndefined($scope.autoDtls.INS_START_DT)?$scope.autoDtls.INS_START_DT:"",
-				INSURANCE_END_DT : !angular.isUndefined($scope.autoDtls.INS_END_DT)?$scope.autoDtls.INS_END_DT:"",
-				INS_DOC_NAME : ""
-			});
-		}
-	};
-	$scope.autoPopulateFirstYearInsurance();
+	// 1.0.0.2 - First year insurance row auto-population on capitalisation is
+	// handled by backend (row comes pre-populated in P_CUR_INS_DTLS)
 
 	if(dmPdeRcInsObj.authStatus == "P")
 		{
@@ -183,15 +136,15 @@ app.controller('dmPdeRcInsCtrl', function($scope, $http,$filter, $window,$rootSc
 	$scope.addInsuranceDetail = function()
 	{
 		$scope.insuranceList.push({
-			INS_ID : "",
+			INSURANCE_DTL_ID : "",
 			INSURANCE_TYPE : "",
 			INSURANCE_FUNDED : "",
 			INSURANCE_COMPANY : "",
+			YEAR : "",
 			INSURANCE_POLICY_NO : "",
 			INSURANCE_AMOUNT : "",
-			INSURANCE_START_DT : "",
-			INSURANCE_END_DT : "",
-			INS_DOC_NAME : ""
+			INSURANCE_START_DATE : "",
+			INSURANCE_END_DATE : ""
 		});
 	};
 
@@ -231,7 +184,7 @@ app.controller('dmPdeRcInsCtrl', function($scope, $http,$filter, $window,$rootSc
 	 		{
 	 			for(var i=0; i<screenKeyStringArray.length; i++)
 	 			{   
-	 				value="" ;   
+	 				value="" ; var validationKey="";   
 	 	      		var singleKeyString=screenKeyStringArray[i] ;
 	 	      		var keyArray=singleKeyString.split(":");
 	 	      		key=keyArray[0];
@@ -264,7 +217,7 @@ app.controller('dmPdeRcInsCtrl', function($scope, $http,$filter, $window,$rootSc
 	 			{
 	 				for(var i=0; i<screenKeyStringArray.length; i++)
 	 				{   
-	 				value="" ;    
+	 				value="" ; var validationKey="";    
 	 	     		var singleKeyString=screenKeyStringArray[i] ;
 	 	     		var keyArray=singleKeyString.split(":");
 	 	     		key=keyArray[0];
@@ -321,8 +274,8 @@ app.controller('dmPdeRcInsCtrl', function($scope, $http,$filter, $window,$rootSc
 	 {
 		 tempData.errorMessages = "Errors:";
 		  error="";
-		 var rc_dtls="RC_STATUS~MODEL~ENGINE_NO~CHASSIS_NO~HP_DETAILS~RM_VISIT~RC_DOC_NAME";
-		 var ins_dtls="INS_ID~INSURANCE_TYPE~INSURANCE_FUNDED~INSURANCE_COMPANY~INSURANCE_POLICY_NO~INSURANCE_AMOUNT~INSURANCE_START_DT~INSURANCE_END_DT~INS_DOC_NAME";
+		 var rc_dtls="RC_DTL_ID~RC_STATUS~MODEL~ENGINE_NO~CHASSIS_NO~HP_DETAILS~RM_VISIT";
+		 var ins_dtls="INSURANCE_DTL_ID~INSURANCE_TYPE~INSURANCE_FUNDED~INSURANCE_COMPANY~YEAR~INSURANCE_POLICY_NO~INSURANCE_AMOUNT~INSURANCE_START_DATE~INSURANCE_END_DATE";
 		 var rcSaveStr=$scope.getSaveString(rc_dtls, "rcDetails");
 		 rcSaveStr = rcSaveStr.substring(0,rcSaveStr.length-1);
 		 var insSaveStr=$scope.getSaveString(ins_dtls, "insuranceList");
