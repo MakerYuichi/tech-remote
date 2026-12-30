@@ -52,7 +52,7 @@ public class DmPdeQuotationBO {
 		
 		if(dbConnectionMap.get("DB_SERVER").toString().equals("ORACLE"))
 		  {
-				procName="{call QC_LMS.PKG_LMS_PDE_MAIN.PR_GET_DM_PDE_QUOTATION(?,?,?,?,? ,?,?,?,?,? ,?,?,?,?,? ,?,?,?,?,?,?)}"; // parameter added by 1.0.0.1, 1.0.0.3, 1.0.0.4
+				procName="{call QC_LMS.PKG_LMS_PDE_MAIN.PR_GET_DM_PDE_QUOTATION(?,?,?,?,? ,?,?,?,?,? ,?,?,?,?,? ,?,?,?,?,?)}"; // parameter added by 1.0.0.1, 1.0.0.3, 1.0.0.4
 				//1
 				arrParameter.add(new ParameterDTO(++parameterCount,"IN",oracle.jdbc.OracleTypes.VARCHAR,dmId));//PN_DM_ID
 			 	arrParameter.add(new ParameterDTO(++parameterCount,"IN",oracle.jdbc.OracleTypes.VARCHAR,authMode));//P_AUTH_MODE
@@ -77,9 +77,9 @@ public class DmPdeQuotationBO {
 			 	
 			 	arrParameter.add(new ParameterDTO(++parameterCount,"OUT",oracle.jdbc.OracleTypes.CURSOR,null)); //P_OLD_DEALER_PYMNT_DTLS // added by 1.0.0.3
 			 	arrParameter.add(new ParameterDTO(++parameterCount,"OUT",oracle.jdbc.OracleTypes.CURSOR,null)); //P_CURR_DEALER_PYMNT_DTLS // added by 1.0.0.3
-				//added by 1.0.0.4
-				arrParameter.add(new ParameterDTO(++parameterCount,"OUT",oracle.jdbc.OracleTypes.CURSOR,null)); //P_CUR_RC_DTLS
-				arrParameter.add(new ParameterDTO(++parameterCount,"OUT",oracle.jdbc.OracleTypes.CURSOR,null)); //P_CUR_INS_DTLS
+				//added by 1.0.0.4 - order as per proc signature: insurance cursor then RC cursor
+				arrParameter.add(new ParameterDTO(++parameterCount,"OUT",oracle.jdbc.OracleTypes.CURSOR,null)); //PCUR_INSURANCE_DTLS
+				arrParameter.add(new ParameterDTO(++parameterCount,"OUT",oracle.jdbc.OracleTypes.CURSOR,null)); //PCUR_RC_DTL
 		  }
 		try
 		{
@@ -159,14 +159,14 @@ public class DmPdeQuotationBO {
 			list=(ArrayList)parameterDTO.getParameterValue();
 			returnMap.put("P_CURR_DEALER_PYMNT_DTLS", list);
 			//add end by 1.0.0.3
-			//add start by 1.0.0.4
+			//add start by 1.0.0.4 - order as per proc signature: insurance cursor then RC cursor
 			parameterDTO = (ParameterDTO)arrParameter.get(18);			
 			list=(ArrayList)parameterDTO.getParameterValue();
-			returnMap.put("P_CUR_RC_DTLS", list);
+			returnMap.put("P_CUR_INS_DTLS", list);
 			
 			parameterDTO = (ParameterDTO)arrParameter.get(19);			
 			list=(ArrayList)parameterDTO.getParameterValue();
-			returnMap.put("P_CUR_INS_DTLS", list);
+			returnMap.put("P_CUR_RC_DTLS", list);
 			//add end by 1.0.0.4
 		}
 		catch (DBConnectionException dce) 
@@ -457,9 +457,9 @@ public class DmPdeQuotationBO {
 			//
 			
 			arrParameter.add(new ParameterDTO(++parameterCount,"IN",oracle.jdbc.OracleTypes.VARCHAR,"")); //PC_DEALER_PYMNT_DTLS
-			//added by 1.0.0.4
-			arrParameter.add(new ParameterDTO(++parameterCount,"IN",oracle.jdbc.OracleTypes.VARCHAR,rcSaveStr)); //PC_RC_DTLS
-			arrParameter.add(new ParameterDTO(++parameterCount,"IN",oracle.jdbc.OracleTypes.VARCHAR,insSaveStr)); //PC_INS_DTLS
+			//added by 1.0.0.4 - order as per proc signature: PC_INSURANCE_DTLS then PC_RC_DTL
+			arrParameter.add(new ParameterDTO(++parameterCount,"IN",oracle.jdbc.OracleTypes.VARCHAR,insSaveStr)); //PC_INSURANCE_DTLS
+			arrParameter.add(new ParameterDTO(++parameterCount,"IN",oracle.jdbc.OracleTypes.VARCHAR,rcSaveStr)); //PC_RC_DTL
 		}			
 
 		try
