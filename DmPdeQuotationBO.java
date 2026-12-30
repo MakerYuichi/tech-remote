@@ -8,7 +8,7 @@
 +  1.0.0.1      Sunny Pathak     12-SEP-2019     Changes for User details section
 +  1.0.0.2		Sunny Pathak	 22-Sep-2020	 CR:- New screen added Dealer Invoice detail
  	1.0.0.3		Jagannath	     26-Aug-2021	 CR:- Add new tab for dealer payments under pde section
- 	1.0.0.4		Sanchi Agarwal		     29-Dec-2026	 RC, RM and Insurance details screen under DM PDE
+ 	1.0.0.4		Sanchi Agarwal	 29-Dec-2026	 RC, RM and Insurance details screen under DM PDE
 +  **********************************************************************************************************************************
 */
 package qc.lms.model.bo;
