@@ -54,6 +54,7 @@ mastersListobj = mastersListobj ? JSON.parse(mastersListobj) : {};
 
 var dmPdeRcInsObj = '${dmPdeRcInsDtlsStr}';
 dmPdeRcInsObj = dmPdeRcInsObj ? JSON.parse(dmPdeRcInsObj) : {};
+dmPdeRcInsObj = dmPdeRcInsObj || {};
 
 var temp_screenId='${param.screenId}';	
 var temp_mode= '${param.mode}';
