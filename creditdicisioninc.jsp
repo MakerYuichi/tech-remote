@@ -19,7 +19,7 @@
 	1.0.0.14     Ahtesham husain   11-Dec-2024    Generate PO button is disable for Passanger Car
 	1.0.0.15    Ahtesham husain 21-Mar-2024    LOI and PO generate buttons are getting enabled on loading for Insurance delear.
 	1.0.0.23    Nikhil Gupta	08-Sep-2026    Bug 166936 - Duplicate entry found again in the Transaction Report_DMFL02000143945 is appearing twice - Case Ref: INC-116788
-	1.0.0.24    Sanchi Agarwal  19-Nov-2026    CR - MLA Agreement Information: mandatory field validation for MKT user; credit decision and remarks validation temporarily commented for testing
+	1.0.0.24    Sanchi Agarwal  19-Nov-2026    CR - MLA Agreement Information: mandatory field validation for MKT user
 -->
 <script type="text/javascript">			
 			var validationData = new Array();
@@ -238,9 +238,7 @@
 				</logic:notEmpty>
 				//end 1.0.0.9
 	
-			    // 1.0.0.24 temporarily commented to allow save without credit decision for MLA section testing
-		    /*
-		    if(ddCRO.options[ddCRO.selectedIndex].value == "0")
+			    if(ddCRO.options[ddCRO.selectedIndex].value == "0")
 		    {	    
 		      
 		      tempData.errorMessages = tempData.errorMessages +  '\n' + "Please Select the Credit Officer Decision.";
@@ -267,7 +265,6 @@
 		        
 						
 	      		}
-	      		*/
 	      		  		
 
 	      		<%
@@ -463,7 +460,7 @@
 					<logic:equal name="userType" value="MKT">
 					try {
 						var temp_StaticInfo_mla = JSON.parse(loc_staticInfo).PC_STATIC_INFO_DATA[0];
-						if(temp_StaticInfo_mla.ASSET_CATEGORY_ID != null && mlaSectionAssetCatArr.indexOf(temp_StaticInfo_mla.ASSET_CATEGORY_ID) !== -1) {
+						if(temp_StaticInfo_mla.ASSET_CATEGORY_ID != null && mlaSectionAssetCatArr.indexOf(String(temp_StaticInfo_mla.ASSET_CATEGORY_ID)) !== -1) {
 							if(document.getElementById("mlaNumber") && (document.getElementById("mlaNumber").value == null || document.getElementById("mlaNumber").value.trim() == "")) {
 								tempData.errorMessages = tempData.errorMessages + "\nMLA NUMBER IS MANDATORY.";
 							}
@@ -1563,3 +1560,4 @@
 			}
 			
 			</script>
+
