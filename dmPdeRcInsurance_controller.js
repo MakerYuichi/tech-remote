@@ -73,11 +73,14 @@ app.controller('dmPdeRcInsCtrl', function($scope, $http,$filter, $window,$rootSc
 	var authStatus = "A";
 	$scope.authMode = authMode;
 	$scope.pdeAppEnableFlag = pdeAppEnableFlag;
+	$scope.temp_dmId = temp_dmId;
+	$scope.entityIdVal = entityIdVal;
 
 	// Fixed dropdown values as per specification
-	$scope.rcStatusList = ["Received", "Pending"];
-	$scope.yesNoList = ["Yes", "No"];
-	$scope.insuranceTypeList = ["Fire", "Burglary", "Vehicle"];
+	// 1.0.0.12 - option.id is the code stored in DB (NUMBER/CHAR columns), option.name is the label
+	$scope.rcStatusList = [{id:"1000000001",name:"Received"},{id:"1000000002",name:"Pending"}];
+	$scope.yesNoList = [{id:"Y",name:"Yes"},{id:"N",name:"No"}];
+	$scope.insuranceTypeList = [{id:"1000000001",name:"Fire"},{id:"1000000002",name:"Burglary"},{id:"1000000003",name:"Vehicle"}];
 
 	// RC details section - columns as per PCUR_RC_DTL
 	$scope.rcDetails = {
@@ -88,14 +91,14 @@ app.controller('dmPdeRcInsCtrl', function($scope, $http,$filter, $window,$rootSc
 		CHASSIS_NO : "",
 		HP_DETAILS : "",
 		RM_VISIT : "",
-		ACTIVE : "Y"
+		ACTIVE : "A"
 	};
 
 	// Insurance details grid
 	$scope.insuranceList = [];
 
 	$scope.AUTH_REMARKS  = !angular.isUndefined(dmPdeRcInsObj.authRemarks)?dmPdeRcInsObj.authRemarks:"";
-	$scope.ENABLE_FLAG  = "Y"; // TEMP: force editable for testing - revert to backend value later
+	$scope.ENABLE_FLAG  = !angular.isUndefined(dmPdeRcInsObj.enableFlag)?dmPdeRcInsObj.enableFlag:"Y";
 	$scope.arApprove  = !angular.isUndefined(dmPdeRcInsObj.authStatus)?dmPdeRcInsObj.authStatus:"A";
 
 	var toArray = function(val)
@@ -112,7 +115,7 @@ app.controller('dmPdeRcInsCtrl', function($scope, $http,$filter, $window,$rootSc
 	{
 		var rcObj = rcRows[0];
 		$scope.rcDetails.RC_DTL_ID = !angular.isUndefined(rcObj.RC_DTL_ID)?rcObj.RC_DTL_ID:"";
-		$scope.rcDetails.RC_STATUS = !angular.isUndefined(rcObj.RC_STATUS)?rcObj.RC_STATUS:"";
+		$scope.rcDetails.RC_STATUS = !angular.isUndefined(rcObj.RC_STATUS) && rcObj.RC_STATUS!="" ? String(rcObj.RC_STATUS) : "";
 		$scope.rcDetails.MODEL = !angular.isUndefined(rcObj.MODEL) && rcObj.MODEL!="" ? rcObj.MODEL : staticModelName;
 		$scope.rcDetails.ENGINE_NO = !angular.isUndefined(rcObj.ENGINE_NO) && rcObj.ENGINE_NO!="" ? rcObj.ENGINE_NO : staticEngineNo;
 		$scope.rcDetails.CHASSIS_NO = !angular.isUndefined(rcObj.CHASSIS_NO) && rcObj.CHASSIS_NO!="" ? rcObj.CHASSIS_NO : staticChassisNo;
@@ -126,6 +129,14 @@ app.controller('dmPdeRcInsCtrl', function($scope, $http,$filter, $window,$rootSc
 	if(!$scope.rcDetails.CHASSIS_NO){ $scope.rcDetails.CHASSIS_NO = staticChassisNo; }
 
 	$scope.insuranceList = toArray(dmPdeRcInsObj.P_CUR_INS_DTLS);
+	// 1.0.0.12 - master IDs come back as numbers; select options are strings
+	for(var insIdx=0; insIdx<$scope.insuranceList.length; insIdx++)
+	{
+		if($scope.insuranceList[insIdx].INSURANCE_TYPE!=undefined && $scope.insuranceList[insIdx].INSURANCE_TYPE!="")
+		{
+			$scope.insuranceList[insIdx].INSURANCE_TYPE = String($scope.insuranceList[insIdx].INSURANCE_TYPE);
+		}
+	}
 
 	// 1.0.0.2 - First year insurance row auto-population on capitalisation is
 	// handled by backend (row comes pre-populated in P_CUR_INS_DTLS)
@@ -158,7 +169,7 @@ app.controller('dmPdeRcInsCtrl', function($scope, $http,$filter, $window,$rootSc
 			INSURANCE_AMOUNT : "",
 			INSURANCE_START_DATE : "",
 			INSURANCE_END_DATE : "",
-			ACTIVE : "Y"
+			ACTIVE : "A"
 		});
 	};
 
@@ -168,6 +179,17 @@ app.controller('dmPdeRcInsCtrl', function($scope, $http,$filter, $window,$rootSc
 		{
 			$scope.insuranceList.pop();
 		}
+	};
+
+	// 1.0.0.11 - file picker triggers; actual upload happens on SAVE
+	$scope.selectRcCopyFile = function()
+	{
+		document.getElementById("RC_COPY_FILE").click();
+	};
+
+	$scope.selectInsFile = function(index)
+	{
+		document.getElementById("INS_FILE"+index).click();
 	};
 
 	$scope.removeCommaOfVariable = function(objValue)
@@ -324,17 +346,34 @@ app.controller('dmPdeRcInsCtrl', function($scope, $http,$filter, $window,$rootSc
 			    {	
 			    	
 						
-						$.ajax({
+						// 1.0.0.11 - multipart save so document files ride along
+					var formData = new FormData();
+					formData.append("RC_SAVE_STR", rcSaveStr);
+					formData.append("INS_SAVE_STR", insSaveStr);
+					formData.append("authRemarks", $scope.AUTH_REMARKS);
+					formData.append("authStatus", authStatus);
+					formData.append("screenId", $scope.tempScreenId);
+					var rcFileInput = document.getElementById("RC_COPY_FILE");
+					if(rcFileInput && rcFileInput.files && rcFileInput.files.length>0)
+					{
+						formData.append("RC_COPY_FILE", rcFileInput.files[0]);
+					}
+					for(var f=0; f<$scope.insuranceList.length; f++)
+					{
+						formData.append("INS_DTL_ID_"+f, $scope.insuranceList[f].INSURANCE_DTL_ID ? $scope.insuranceList[f].INSURANCE_DTL_ID : "");
+						var insFileInput = document.getElementById("INS_FILE"+f);
+						if(insFileInput && insFileInput.files && insFileInput.files.length>0)
+						{
+							formData.append("INS_FILE_"+f, insFileInput.files[0]);
+						}
+					}
+					$.ajax({
 				  		 url: "saveRcRmInsuranceDetail.sprg?isAjaxCalling=Y",
 				  		 type: "post",
-				  		 data:{
-				  			RC_SAVE_STR : rcSaveStr,
-				  			INS_SAVE_STR : insSaveStr,
-				  			authRemarks : $scope.AUTH_REMARKS,
-				  			authStatus : authStatus,
-				  			screenId : $scope.tempScreenId  
-				  		 }, 
-				  		 ontext: document.body,
+				  		 data: formData,
+		  		 processData: false,
+		  		 contentType: false,
+		  		 ontext: document.body,
 				  		 success: function(response) {
 				  			if(response!=null && response!="") 
 				  					{ 
