@@ -5,7 +5,7 @@
 +  INITIAL VERSION : 1.0.0.0
 +  **********************************************************************************************************************************
 +  VERSION NO   UPDATED BY       UPDATED ON      REASON FOR CHANGE
-+  1.0.0.1		Sanchi Agarwal			29-Dec-2026		 RC, RM and Insurance tab UI
++  1.0.0.1		Sanchi Agarwal			31-Dec-2026		 RC, RM and Insurance tab UI - dropdown master codes, first-year insurance auto-population, document upload/download on SAVE, checkbox row select with soft-delete
 +**********************************************************************************************************************************
 */
 
@@ -77,7 +77,7 @@ app.controller('dmPdeRcInsCtrl', function($scope, $http,$filter, $window,$rootSc
 	$scope.entityIdVal = entityIdVal;
 
 	// Fixed dropdown values as per specification
-	// 1.0.0.12 - option.id is the code stored in DB (NUMBER/CHAR columns), option.name is the label
+	// option.id is the code stored in DB (NUMBER/CHAR columns), option.name is the label
 	$scope.rcStatusList = [{id:"1000000001",name:"Received"},{id:"1000000002",name:"Pending"}];
 	$scope.yesNoList = [{id:"Y",name:"Yes"},{id:"N",name:"No"}];
 	$scope.insuranceTypeList = [{id:"1000000001",name:"Fire"},{id:"1000000002",name:"Burglary"},{id:"1000000003",name:"Vehicle"}];
@@ -96,6 +96,8 @@ app.controller('dmPdeRcInsCtrl', function($scope, $http,$filter, $window,$rootSc
 
 	// Insurance details grid
 	$scope.insuranceList = [];
+	// rows removed in UI but already saved in DB; sent back with ACTIVE='I' so proc soft-deletes them
+	$scope.deletedInsuranceRows = [];
 
 	$scope.AUTH_REMARKS  = !angular.isUndefined(dmPdeRcInsObj.authRemarks)?dmPdeRcInsObj.authRemarks:"";
 	$scope.ENABLE_FLAG  = !angular.isUndefined(dmPdeRcInsObj.enableFlag)?dmPdeRcInsObj.enableFlag:"Y";
@@ -129,7 +131,7 @@ app.controller('dmPdeRcInsCtrl', function($scope, $http,$filter, $window,$rootSc
 	if(!$scope.rcDetails.CHASSIS_NO){ $scope.rcDetails.CHASSIS_NO = staticChassisNo; }
 
 	$scope.insuranceList = toArray(dmPdeRcInsObj.P_CUR_INS_DTLS);
-	// 1.0.0.12 - master IDs come back as numbers; select options are strings
+	// master IDs come back as numbers; select options are strings
 	for(var insIdx=0; insIdx<$scope.insuranceList.length; insIdx++)
 	{
 		if($scope.insuranceList[insIdx].INSURANCE_TYPE!=undefined && $scope.insuranceList[insIdx].INSURANCE_TYPE!="")
@@ -138,7 +140,7 @@ app.controller('dmPdeRcInsCtrl', function($scope, $http,$filter, $window,$rootSc
 		}
 	}
 
-	// 1.0.0.2 - First year insurance row auto-population on capitalisation is
+	// First year insurance row auto-population on capitalisation is
 	// handled by backend (row comes pre-populated in P_CUR_INS_DTLS)
 
 	if(dmPdeRcInsObj.authStatus == "P")
@@ -173,15 +175,31 @@ app.controller('dmPdeRcInsCtrl', function($scope, $http,$filter, $window,$rootSc
 		});
 	};
 
+	// remove only checkbox-selected rows; persisted rows are soft-deleted (ACTIVE='I') via save string
 	$scope.removeInsuranceDetail = function()
 	{
-		if($scope.insuranceList.length > 0)
+		var removed = false;
+		for(var i=$scope.insuranceList.length-1; i>=0; i--)
 		{
-			$scope.insuranceList.pop();
+			if($scope.insuranceList[i].SELECT == true || $scope.insuranceList[i].SELECT == "true")
+			{
+				var row = $scope.insuranceList[i];
+				if(row.INSURANCE_DTL_ID!=undefined && row.INSURANCE_DTL_ID!=null && row.INSURANCE_DTL_ID!="")
+				{
+					row.ACTIVE = "I";
+					$scope.deletedInsuranceRows.push(row);
+				}
+				$scope.insuranceList.splice(i,1);
+				removed = true;
+			}
+		}
+		if(!removed)
+		{
+			alert(("SELECT ROWS TO REMOVE.").toUpperCase());
 		}
 	};
 
-	// 1.0.0.11 - file picker triggers; actual upload happens on SAVE
+	// file picker triggers; actual upload happens on SAVE
 	$scope.selectRcCopyFile = function()
 	{
 		document.getElementById("RC_COPY_FILE").click();
@@ -190,6 +208,18 @@ app.controller('dmPdeRcInsCtrl', function($scope, $http,$filter, $window,$rootSc
 	$scope.selectInsFile = function(index)
 	{
 		document.getElementById("INS_FILE"+index).click();
+	};
+
+	// download via ObjectViewServlet, same button style as UPLOAD
+	$scope.downloadRcCopy = function()
+	{
+		window.open("ObjectViewServlet?type=1200000102&ObjectID="+$scope.temp_dmId+"&entityId="+$scope.entityIdVal,"_blank");
+	};
+
+	$scope.downloadInsFile = function(insuranceDtlId)
+	{
+		if(!insuranceDtlId){ return; }
+		window.open("ObjectViewServlet?type=1200000103&ObjectID="+insuranceDtlId+"&entityId="+$scope.entityIdVal,"_blank");
 	};
 
 	$scope.removeCommaOfVariable = function(objValue)
@@ -270,7 +300,7 @@ app.controller('dmPdeRcInsCtrl', function($scope, $http,$filter, $window,$rootSc
 				 if( validationKey!=undefined && validationKey!="" )
 					{
 						lebalName=key.split("_").join(" ");
-						if(!document.getElementById(key).disabled)//1.0.0.5
+						if(!document.getElementById(key).disabled)
   						{
   						validate(document.getElementById(key),validationKey,lebalName);	
   						}						
@@ -314,8 +344,19 @@ app.controller('dmPdeRcInsCtrl', function($scope, $http,$filter, $window,$rootSc
 		 var ins_dtls="INSURANCE_DTL_ID~INSURANCE_TYPE~INSURANCE_FUNDED~INSURANCE_COMPANY~YEAR_NO~INSURANCE_POLICY_NO~INSURANCE_AMOUNT~INSURANCE_START_DATE~INSURANCE_END_DATE~ACTIVE";
 		 var rcSaveStr=$scope.getSaveString(rc_dtls, "rcDetails");
 		 rcSaveStr = rcSaveStr.substring(0,rcSaveStr.length-1);
-		 var insSaveStr=$scope.getSaveString(ins_dtls, "insuranceList");
-		 insSaveStr = insSaveStr.substring(0,insSaveStr.length-1);
+		 // empty grid must not send a blank record; removed rows go back with ACTIVE='I'
+		 var insSaveStr="";
+		 if($scope.insuranceList.length>0)
+		 {
+			 insSaveStr=$scope.getSaveString(ins_dtls, "insuranceList");
+			 insSaveStr = insSaveStr.substring(0,insSaveStr.length-1);
+		 }
+		 if($scope.deletedInsuranceRows.length>0)
+		 {
+			 var delInsStr=$scope.getSaveString(ins_dtls, "deletedInsuranceRows");
+			 delInsStr = delInsStr.substring(0,delInsStr.length-1);
+			 insSaveStr = (insSaveStr=="" ? delInsStr : insSaveStr + "^" + delInsStr);
+		 }
 		 if($scope.authMode == "A")
 			 {
 			  
@@ -346,10 +387,13 @@ app.controller('dmPdeRcInsCtrl', function($scope, $http,$filter, $window,$rootSc
 			    {	
 			    	
 						
-						// 1.0.0.11 - multipart save so document files ride along
+						// multipart save so document files ride along
 					var formData = new FormData();
 					formData.append("RC_SAVE_STR", rcSaveStr);
-					formData.append("INS_SAVE_STR", insSaveStr);
+					if(insSaveStr!="")
+					{
+						formData.append("INS_SAVE_STR", insSaveStr);
+					}
 					formData.append("authRemarks", $scope.AUTH_REMARKS);
 					formData.append("authStatus", authStatus);
 					formData.append("screenId", $scope.tempScreenId);
@@ -375,6 +419,7 @@ app.controller('dmPdeRcInsCtrl', function($scope, $http,$filter, $window,$rootSc
 		  		 contentType: false,
 		  		 ontext: document.body,
 				  		 success: function(response) {
+				  			console.log("RCINS_SAVE_RAW_RESPONSE:[" + response + "]");
 				  			if(response!=null && response!="") 
 				  					{ 
 				  					  var jsonStr = JSON.parse(response);
