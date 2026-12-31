@@ -63,6 +63,13 @@ var temp_screenName= '${param.screenName}';
 var screenDisabledsaveFlag = false;
 var pdeAppEnableFlag = 'Y';
 var authMode='<bean:write name ="activityInfo" property="activityMode"/>';
+// RC section auto-populated fields from static info (getstaticinfo)
+var staticModelName='<bean:write name="StaticInfo" property="modelName"/>';
+var staticEngineNo='<bean:write name="StaticInfo" property="engineNo"/>';
+var staticChassisNo='<bean:write name="StaticInfo" property="chassisNo"/>';
+// document upload/download - 1.0.0.11
+var temp_dmId='<bean:write name="prospectListInfo" property="loanDetailProspectId"/>';
+var entityIdVal='<%=session.getAttribute("entityId")%>';
 <%if(request.getParameter("action")!=null){%>
 		   var actionName='<%=request.getParameter("action")%>';
 		   if(actionName=="view")
@@ -108,23 +115,23 @@ var authMode='<bean:write name ="activityInfo" property="activityMode"/>';
 			<div class="col-lg-2 col-md-2 col-sm-3 col-xs-6" >
 				<select id="RC_STATUS" ng-model="rcDetails.RC_STATUS" style="background-color:#ebf3ff;" > 
 					<option value=""><bean:message bundle="losApplicationResource" key="los.common.select" /></option>
-					<option ng-repeat="value in rcStatusList" value="{{value}}">{{value}}</option>
+					<option ng-repeat="value in rcStatusList" value="{{value.id}}">{{value.name}}</option>
 				</select>
 			</div>
 			
 			<div class="col-lg-2 col-md-2 col-sm-3 col-xs-6" ><bean:message bundle="quotationApplicationResources" key="quotation.asset.model"/></div>
 			<div class="col-lg-2 col-md-2 col-sm-3 col-xs-6" >
-				<input type="text" id="MODEL"  ng-model="rcDetails.MODEL" ng-disabled="true" style="background-color:#ebf3ff;"/>
+				<input type="text" id="MODEL"  ng-model="rcDetails.MODEL" ng-disabled="true" style="background-color:#ebf3ff;" title="{{rcDetails.MODEL}}"/>
 			</div>
 			
 			<div class="col-lg-2 col-md-2 col-sm-3 col-xs-6" ><bean:message bundle="quotationApplicationResources" key="quotation.asset.engineNo"/></div>
 			<div class="col-lg-2 col-md-2 col-sm-3 col-xs-6" >
-				<input type="text" id="ENGINE_NO"  ng-model="rcDetails.ENGINE_NO" ng-disabled="true" style="background-color:#ebf3ff;"/>
+				<input type="text" id="ENGINE_NO"  ng-model="rcDetails.ENGINE_NO" ng-disabled="true" style="background-color:#ebf3ff;" title="{{rcDetails.ENGINE_NO}}"/>
 			</div>
 			
 			<div class="col-lg-2 col-md-2 col-sm-3 col-xs-6" ><bean:message bundle="quotationApplicationResources" key="quotation.asset.chassisNo"/></div>
 			<div class="col-lg-2 col-md-2 col-sm-3 col-xs-6" >
-				<input type="text" id="CHASSIS_NO"  ng-model="rcDetails.CHASSIS_NO" ng-disabled="true" style="background-color:#ebf3ff;"/>
+				<input type="text" id="CHASSIS_NO"  ng-model="rcDetails.CHASSIS_NO" ng-disabled="true" style="background-color:#ebf3ff;" title="{{rcDetails.CHASSIS_NO}}"/>
 			</div>
 			
 			<div class="col-lg-2 col-md-2 col-sm-3 col-xs-6" ><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.hpDetails"/></div>
@@ -136,17 +143,17 @@ var authMode='<bean:write name ="activityInfo" property="activityMode"/>';
 			<div class="col-lg-2 col-md-2 col-sm-3 col-xs-6" >
 				<select id="RM_VISIT" ng-model="rcDetails.RM_VISIT" style="background-color:#ebf3ff;" > 
 					<option value=""><bean:message bundle="losApplicationResource" key="los.common.select" /></option>
-					<option ng-repeat="value in yesNoList" value="{{value}}">{{value}}</option>
+					<option ng-repeat="value in yesNoList" value="{{value.id}}">{{value.name}}</option>
 				</select>
 			</div>
 			
 			<div class="col-lg-2 col-md-2 col-sm-3 col-xs-6" ><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.rcCopy"/></div>
 			<div class="col-lg-2 col-md-2 col-sm-3 col-xs-6" >
-				<!-- 1.0.0.1 Document upload/download to be integrated pending confirmation -->
-				<input type="file" id="RC_COPY_FILE" disabled style="width:100%;" />
+				<!-- 1.0.0.11 Document upload on SAVE / download via ObjectViewServlet -->
+				<input type="file" id="RC_COPY_FILE" style="width:100%;" />
 				<div style="margin-top:5px;">
-					<input type="button" value="UPLOAD" class="btn btn-primary btn-sm" disabled style="margin-right:5px;" />
-					<input type="button" value="DOWNLOAD" class="btn btn-primary btn-sm" disabled />
+					<input type="button" value="UPLOAD" class="btn btn-primary btn-sm" ng-click="selectRcCopyFile()" style="margin-right:5px;" />
+					<a ng-href="ObjectViewServlet?type=1200000102&ObjectID={{temp_dmId}}&entityId={{entityIdVal}}" target="_blank" class="btn btn-primary btn-sm" style="text-decoration:none;">DOWNLOAD</a>
 				</div>
 			</div>
 		</div>
@@ -175,17 +182,17 @@ var authMode='<bean:write name ="activityInfo" property="activityMode"/>';
 					   <td style="padding:4px;">
 						   <select id="INSURANCE_TYPE{{$index}}" ng-model="itr_insObj.INSURANCE_TYPE" style="background-color:#ebf3ff;">
 								<option value=""><bean:message bundle="losApplicationResource" key="los.common.select" /></option>
-								<option ng-repeat="value in insuranceTypeList" value="{{value}}">{{value}}</option>
+								<option ng-repeat="value in insuranceTypeList" value="{{value.id}}">{{value.name}}</option>
 							</select>
 					   </td>
 					   <td style="padding:4px;">
 						   <select id="INSURANCE_FUNDED{{$index}}" ng-model="itr_insObj.INSURANCE_FUNDED" style="background-color:#ebf3ff;">
 								<option value=""><bean:message bundle="losApplicationResource" key="los.common.select" /></option>
-								<option ng-repeat="value in yesNoList" value="{{value}}">{{value}}</option>
+								<option ng-repeat="value in yesNoList" value="{{value.id}}">{{value.name}}</option>
 							</select>
 					   </td>
 					   <td style="padding:4px;"><input type="text" id="INSURANCE_COMPANY{{$index}}" ng-model="itr_insObj.INSURANCE_COMPANY" maxlength="100"/></td>
-					   <td style="padding:4px;"><input type="text" id="YEAR{{$index}}" ng-model="itr_insObj.YEAR" maxlength="4" style="width:60px;" onkeypress="return ((event.keyCode>47 && event.keyCode<58))"/></td>
+					   <td style="padding:4px;"><input type="text" id="YEAR_NO{{$index}}" ng-model="itr_insObj.YEAR_NO" maxlength="4" style="width:60px;" onkeypress="return ((event.keyCode>47 && event.keyCode<58))"/></td>
 					   <td style="padding:4px;"><input type="text" id="INSURANCE_POLICY_NO{{$index}}" ng-model="itr_insObj.INSURANCE_POLICY_NO" maxlength="50"/></td>
 					   <td style="padding:4px;"><input type="text" id="INSURANCE_AMOUNT{{$index}}" ng-model="itr_insObj.INSURANCE_AMOUNT" onkeypress="return ( (event.charCode >= 48 && event.charCode <= 57) || event.charCode == 46 )"/></td>
 					   <td style="padding:4px;">
@@ -201,9 +208,10 @@ var authMode='<bean:write name ="activityInfo" property="activityMode"/>';
 						   </a>
 					   </td>
 					   <td style="padding:4px;">
-						   <!-- 1.0.0.1 Document upload/download to be integrated pending confirmation -->
-						   <input type="button" value="UPLOAD" class="btn btn-primary btn-sm" disabled style="margin-right:3px;" />
-						   <input type="button" value="DOWNLOAD" class="btn btn-primary btn-sm" disabled />
+						   <!-- 1.0.0.11 Document upload on SAVE / download via ObjectViewServlet -->
+						   <input type="file" id="INS_FILE{{$index}}" style="display:none;" />
+						   <input type="button" value="UPLOAD" class="btn btn-primary btn-sm" ng-click="selectInsFile($index)" style="margin-right:3px;" />
+						   <a ng-href="ObjectViewServlet?type=1200000103&ObjectID={{itr_insObj.INSURANCE_DTL_ID}}&entityId={{entityIdVal}}" target="_blank" class="btn btn-primary btn-sm" style="text-decoration:none;">DOWNLOAD</a>
 					   </td>
 					</tr>
 				</table>
