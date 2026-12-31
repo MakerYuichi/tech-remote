@@ -1750,9 +1750,6 @@ public class CreditDecisionBO
 					if(resultSetMap.get("AUTHORIZED_PERSON_LESSOR") != null) {
 						creditDecisionDTO.setAuthorizedPersonLessor(resultSetMap.get("AUTHORIZED_PERSON_LESSOR").toString());
 					}
-					if(resultSetMap.get("MLA_AGREEMENT_ID") != null) {
-						creditDecisionDTO.setMlaAgreementId(resultSetMap.get("MLA_AGREEMENT_ID").toString());
-					}
 					//end 1.0.0.14
 					sanctionInfoMap.put("sanctionInfo",creditDecisionDTO);
 				}
