@@ -21,10 +21,14 @@
 package qc.lms.controller.action;
 
 
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.ResourceBundle;
@@ -38,6 +42,8 @@ import javax.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.multipart.MultipartHttpServletRequest;
 import org.springframework.web.servlet.ModelAndView;
 
 import com.google.gson.Gson;
@@ -46,6 +52,8 @@ import qc.common.dto.MastersDTO;
 import qc.common.dto.StaticInfoDTO;
 import qc.common.model.bo.MastersBO;
 import qc.common.model.bo.StaticInfoBO;
+import qc.common.util.DMSCloudService;
+import qc.common.util.FileTransferUtility;
 import qc.dal.exception.DBConnectionException;
 import qc.llm.dto.LLMSessionInformationDTO;
 import qc.llm.util.LLMConstant;
@@ -54,10 +62,19 @@ import qc.llmhome.dto.ProspectListDTO;
 import qc.llmhome.util.LLMHomeConstant;
 import qc.lms.model.bo.DmPdeQuotationBO;
 import qc.los.dto.LOSSessionInformationDTO;
+import qc.los.dto.ObjectHandlingDTO;
 import qc.los.dto.ScreenModeDTO;
+import qc.los.model.bo.ObjectHandlingBO;
 import qc.quotation.controller.action.QuotationWorkFlowAuth;
 import qc.quotation.util.Constant;
 import qc.sso.dto.UserInfoDTO;
+import software.amazon.awssdk.auth.credentials.AwsBasicCredentials;
+import software.amazon.awssdk.auth.credentials.AwsCredentials;
+import software.amazon.awssdk.auth.credentials.AwsCredentialsProvider;
+import software.amazon.awssdk.core.sync.RequestBody;
+import software.amazon.awssdk.regions.Region;
+import software.amazon.awssdk.services.s3.S3Client;
+import software.amazon.awssdk.services.s3.model.PutObjectRequest;
 
 @Controller
 public class DmPdeQuotationController extends QuotationWorkFlowAuth{
@@ -81,7 +98,9 @@ public class DmPdeQuotationController extends QuotationWorkFlowAuth{
 	ResourceBundle resource = ResourceBundle.getBundle("resourceProperties.quotationConstants", locale);	
 	ResourceBundle llmConstants = ResourceBundle.getBundle("resourceProperties.llmConstants", locale);
 	ResourceBundle llmHomeConstants = ResourceBundle.getBundle("resourceProperties.llmHomeConstants", locale);
-	
+	ResourceBundle resourcelos = ResourceBundle.getBundle("resourceProperties.losConstants", locale); //1.0.0.11
+	String documentStorageType=resourcelos.getString("los.documentStorageType"); //1.0.0.11
+
 	String entityId="";
 	
 	@RequestMapping("/displayDmPdeQuotation")
@@ -584,12 +603,12 @@ public class DmPdeQuotationController extends QuotationWorkFlowAuth{
 	//1.0.0.8 end
 	
 	//1.0.0.10 start - RC, RM and Insurance details screen
-	@RequestMapping("/displayPdeRcInsurance")
-	public ModelAndView displayPdeRcInsurance(HttpServletRequest  request,HttpServletResponse  response) {
+	@RequestMapping("/displayRcRmInsurance")
+	public ModelAndView displayRcRmInsurance(HttpServletRequest  request,HttpServletResponse  response) {
 		try 
 	    {		
 			 super.doGet(request, response);
-		     log.info("DmPdeQuotationController | displayPdeRcInsurance Start method");
+		     log.info("DmPdeQuotationController | displayRcRmInsurance Start method");
 		     Gson gson = new Gson();		
 				
 			HttpSession session = request.getSession();
@@ -639,35 +658,36 @@ public class DmPdeQuotationController extends QuotationWorkFlowAuth{
         catch (Exception e) 
         {
         	e.printStackTrace();
-        	log.error("DmPdeQuotationController | displayPdeRcInsurance |" + e.getMessage() + "| :-END");
+        	log.error("DmPdeQuotationController | displayRcRmInsurance |" + e.getMessage() + "| :-END");
 		}	
-		log.info("DmPdeQuotationController | displayPdeRcInsurance end method");
+		log.info("DmPdeQuotationController | displayRcRmInsurance end method");
 		return new ModelAndView("dmPdeRcInsurance", "command","message");
 	}
 	
-	@RequestMapping("/savePdeRcInsuranceDetail")
-	public void savePdeRcInsuranceDetail(HttpServletRequest  request,HttpServletResponse  response) throws IOException, ServletException  {
+	@RequestMapping("/saveRcRmInsuranceDetail")
+	public void saveRcRmInsuranceDetail(MultipartHttpServletRequest  request,HttpServletResponse  response) throws IOException, ServletException  {
 		 super.doGet(request, response);
-			log.info("DmPdeQuotationController | savePdeRcInsuranceDetail() | :- START");
+			log.info("DmPdeQuotationController | saveRcRmInsuranceDetail() | :- START");
 			HttpSession session = request.getSession();
 			ServletContext ctx=session.getServletContext();
 			try {
-				Gson gson = new Gson();		
+				Gson gson = new Gson();
 				 HashMap dbConnectionMapLMS = (HashMap)ctx.getAttribute("dbConnectionMapLMS");
-			        LLMSessionInformationDTO lLMInformationDTO=(LLMSessionInformationDTO)session.getAttribute(llmConstants.getString(LLMConstant.llmSessionUserInformationDTO));		
+				 HashMap dbConnectionMapLOS = (HashMap)ctx.getAttribute("dbConnectionMapLOS");
+			        LLMSessionInformationDTO lLMInformationDTO=(LLMSessionInformationDTO)session.getAttribute(llmConstants.getString(LLMConstant.llmSessionUserInformationDTO));
 					UserInfoDTO uiv=new UserInfoDTO();
-					uiv=( UserInfoDTO)lLMInformationDTO.getUserInfoDTO();		 
+					uiv=( UserInfoDTO)lLMInformationDTO.getUserInfoDTO();
 					String userId = uiv.getUserId();
-					String rcSaveStr = request.getParameter("RC_SAVE_STR"); 
-					String insSaveStr = request.getParameter("INS_SAVE_STR"); 
+					String rcSaveStr = request.getParameter("RC_SAVE_STR");
+					String insSaveStr = request.getParameter("INS_SAVE_STR");
 					String authRemarks = request.getParameter("authRemarks");
 					ProspectListDTO prospectListDTO =(ProspectListDTO)session.getAttribute("prospectListInfo");
 					String dmId = prospectListDTO.getLoanDetailProspectId();
-					
+
 					HashMap returnSaveMap= new HashMap();
 					ActivityInfoDTO activityInfo = (ActivityInfoDTO)session.getAttribute(llmHomeConstants.getString(LLMHomeConstant.activityInfo));
-					
-					  
+
+
 					  String authMode=activityInfo.getActivityMode();
 					  String authStatus="";
 					  String screenId = "";
@@ -682,27 +702,225 @@ public class DmPdeQuotationController extends QuotationWorkFlowAuth{
 					if(request.getAttribute("screenId") != null){
 						screenId = (String)request.getAttribute("screenId");
 					}
-					  
+
 					returnSaveMap=(HashMap)dmPdeQuotationBO.savePdeRcInsuranceDtl(dmId, authMode, authStatus, rcSaveStr, insSaveStr, authRemarks, userId, screenId, dbConnectionMapLMS);
-					
-					
+
+					//1.0.0.11 start - document upload to S3/DMS on successful save
+					if(returnSaveMap!=null && "S".equalsIgnoreCase((String)returnSaveMap.get("Status")))
+					{
+						uploadRcInsDocuments(request, dmId, authMode, userId, uiv.getUserFirstName(), screenId, dbConnectionMapLMS, dbConnectionMapLOS, ctx);
+					}
+					//1.0.0.11 end
+
+
 					String returnSaveMapStr=gson.toJson(returnSaveMap);
 				
-				log.info("DmPdeQuotationController | savePdeRcInsuranceDetail() | :- value " );
+				log.info("DmPdeQuotationController | saveRcRmInsuranceDetail() | :- value " );
 				PrintWriter out = response.getWriter();
 				out.println(returnSaveMapStr);
 				out.flush();
 				out.close();
 			} catch (Exception e) {
 				e.printStackTrace();
-				log.error("DmPdeQuotationController | savePdeRcInsuranceDetail |" + e.getMessage() + "| :-END");
+				log.error("DmPdeQuotationController | saveRcRmInsuranceDetail |" + e.getMessage() + "| :-END");
 			} finally {
 				session = null;
 			}
-			log.info("DmPdeQuotationController | savePdeRcInsuranceDetail() | :- END");
-		
+			log.info("DmPdeQuotationController | saveRcRmInsuranceDetail() | :- END");
+
 	}
 	//1.0.0.10 end
-	
+
+	//1.0.0.11 start - RC Copy / Insurance Policy document upload on screen save
+	private void uploadRcInsDocuments(MultipartHttpServletRequest request, String dmId, String authMode, String userId, String userName, String screenId, HashMap dbConnectionMapLMS, HashMap dbConnectionMapLOS, ServletContext ctx)
+	{
+		try
+		{
+			// RC Copy - doc id 1200000102, objectId = dmId
+			MultipartFile rcFile = request.getFile("RC_COPY_FILE");
+			if(rcFile!=null && rcFile.getSize()>0)
+			{
+				uploadRcInsDocument(rcFile, "1200000102", dmId, userId, userName, ctx, dbConnectionMapLOS);
+			}
+
+			// Insurance Policy documents - doc id 1200000103, objectId = INSURANCE_DTL_ID per row
+			List insRows = null;
+			boolean insRowsFetched = false;
+			for(int i=0; ; i++)
+			{
+				MultipartFile insFile = request.getFile("INS_FILE_"+i);
+				String insDtlIdParam = request.getParameter("INS_DTL_ID_"+i);
+				if(insFile==null && insDtlIdParam==null)
+				{
+					break;
+				}
+				if(insFile!=null && insFile.getSize()>0)
+				{
+					String insDtlId = insDtlIdParam;
+					if(insDtlId==null || insDtlId.trim().length()==0)
+					{
+						// new row - fetch saved cursor to get generated INSURANCE_DTL_ID by row index
+						if(!insRowsFetched)
+						{
+							insRowsFetched = true;
+							HashMap dtlsMap = dmPdeQuotationBO.getdmPdeQuotationDtls(dmId, authMode, userId, screenId, dbConnectionMapLMS);
+							if(dtlsMap!=null)
+							{
+								Object o = dtlsMap.get("P_CUR_INS_DTLS");
+								if(o instanceof List)
+								{
+									insRows = (List)o;
+								}
+							}
+						}
+						if(insRows!=null && i<insRows.size())
+						{
+							Object row = insRows.get(i);
+							if(row instanceof Map)
+							{
+								Object idObj = ((Map)row).get("INSURANCE_DTL_ID");
+								insDtlId = idObj!=null?idObj.toString():"";
+							}
+						}
+					}
+					if(insDtlId!=null && insDtlId.trim().length()>0)
+					{
+						uploadRcInsDocument(insFile, "1200000103", insDtlId.trim(), userId, userName, ctx, dbConnectionMapLOS);
+					}
+					else
+					{
+						log.error("saveRcRmInsuranceDetail - INSURANCE_DTL_ID not available for row "+i+", document not uploaded");
+					}
+				}
+			}
+		}
+		catch(Exception e)
+		{
+			log.error("uploadRcInsDocuments - Exception - "+e.getMessage());
+		}
+	}
+
+	private void uploadRcInsDocument(MultipartFile mpf, String objectType, String objectId, String userId, String userName, ServletContext ctx, HashMap dbConnectionMapLOS)
+	{
+		String folder = (String)ctx.getAttribute("customerPhoto");
+		FileOutputStream outFlie = null;
+		try
+		{
+			byte[] bytes = mpf.getBytes();
+			String fileName = mpf.getOriginalFilename();
+			String fileExt = fileName.substring(fileName.lastIndexOf("."), fileName.length());
+			fileName = objectId + "_" + fileName;
+			fileName = fileName.replaceAll("/","");
+			File file = new File(folder+fileName);
+			outFlie = new FileOutputStream(file);
+			outFlie.write(bytes);
+			outFlie.flush();
+			outFlie.close();
+
+			ObjectHandlingBO objectHandlingBO = new ObjectHandlingBO();
+			ObjectHandlingDTO objectHandlingDTO = new ObjectHandlingDTO();
+			objectHandlingDTO.setFile(file);
+			objectHandlingDTO.setStrObjectType(objectType);
+			objectHandlingDTO.setStrUserID(""+userId);
+			objectHandlingDTO.setStrObjectID(objectId);
+			objectHandlingDTO.setStrFileName(fileName);
+			objectHandlingDTO.setStrStatus("A");
+
+			String newFileName = folder+"/"+fileName;
+			File newFile = new File(newFileName);
+			file.renameTo(newFile);
+			objectHandlingDTO.setFile(newFile);
+			String fileUploadFlag = "Y";
+
+			if(documentStorageType.equals("DMS"))
+			{
+				HashMap<String, String> dmsResponseMap = new DMSCloudService().uploadDocumentToDMSCloud(newFile, fileName, userName, "Customer");
+				String dmsStatus = dmsResponseMap.get("status");
+				if("SUCCESS".equalsIgnoreCase(dmsStatus))
+				{
+					objectHandlingDTO.setStrFileName(dmsResponseMap.get("responseData"));
+				}
+				else
+				{
+					fileUploadFlag = "N";
+				}
+			}
+			else if(documentStorageType.equals("AWS"))
+			{
+				try
+				{
+					Region region = Region.AP_SOUTH_1;
+					S3Client s3Client = S3Client.builder()
+							.region(region)
+							.credentialsProvider(customCredentialsProvider)
+							.build();
+					PutObjectRequest createFolderRequest = PutObjectRequest.builder()
+							.bucket(resourcelos.getString("los.AWSBucketName"))
+							.key(resourcelos.getString("los.AWSFileUploadPath"))
+							.build();
+					s3Client.putObject(createFolderRequest, RequestBody.fromBytes(new byte[0]));
+					PutObjectRequest uploadFileRequest = PutObjectRequest.builder()
+							.bucket(resourcelos.getString("los.AWSBucketName"))
+							.key(resourcelos.getString("los.AWSFileUploadPath") + newFile.getName())
+							.build();
+					s3Client.putObject(uploadFileRequest, RequestBody.fromFile(java.nio.file.Paths.get(newFileName)));
+					log.info("AWS file uploaded successfully on S3 Bucket - "+newFileName);
+				}
+				catch(Exception e)
+				{
+					fileUploadFlag = "N";
+					log.error("AWS File Upload Exception - "+e.getMessage());
+				}
+			}
+			else if(documentStorageType.equals("SFTP"))
+			{
+				try
+				{
+					FileTransferUtility fileTransferUtility = new FileTransferUtility();
+					fileTransferUtility.transferToSFTPServer(newFileName);
+				}
+				catch(Exception ex)
+				{
+					fileUploadFlag = "N";
+					log.error("SFTP upload exception - "+ex.getMessage());
+				}
+			}
+
+			Map<String, String> returnMap = null;
+			if(documentStorageType.equals("DATABASE"))
+			{
+				returnMap = objectHandlingBO.saveObject(objectHandlingDTO, dbConnectionMapLOS);
+			}
+			else
+			{
+				if(fileUploadFlag.equalsIgnoreCase("Y"))
+				{
+					returnMap = objectHandlingBO.saveObjectFileServer(objectHandlingDTO, dbConnectionMapLOS);
+				}
+			}
+			if(newFile.exists())
+			{
+				newFile.delete();
+			}
+			if(file.exists())
+			{
+				file.delete();
+			}
+			log.info("uploadRcInsDocument - objectType="+objectType+" objectId="+objectId+" status="+(returnMap!=null?returnMap.get("status"):"NA"));
+		}
+		catch(Exception e)
+		{
+			log.error("uploadRcInsDocument - Exception - "+e.getMessage());
+		}
+	}
+	//1.0.0.11 end
+
+	AwsCredentialsProvider customCredentialsProvider = new AwsCredentialsProvider() {
+	    @Override
+	    public AwsCredentials resolveCredentials() {
+	        return AwsBasicCredentials.create(resourcelos.getString("los.AWSAccessKey"), resourcelos.getString("los.AWSSecretKey"));
+	    }
+	};
+
 
 		}
