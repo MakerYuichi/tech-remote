@@ -406,8 +406,6 @@ basePath =basePath+path+"/";
 				$scope.checkTrfCase = JSON.parse(loc_staticInfo).PC_STATIC_INFO_DATA[0].TRANSFER_DM_CODE !=null ? true:false ;
 				
 				// 1.0.0.37 start
-				// showMlaSection is driven by losApplicationResource.properties key: los.creditDecision.mlaSection.assetCategoryIds
-				$scope.showMlaSection = mlaSectionAssetCatArr.indexOf($scope.asset_catagory) !== -1;
 				// mlaDateEditable driven by losApplicationResource.properties key: los.creditDecision.mlaDate.editable
 				$scope.mlaDateEditable = (mlaDateEditable === 'Y');
 				// 1.0.0.37 end
@@ -1708,29 +1706,27 @@ basePath =basePath+path+"/";
 							<!-- add start 1.0.0.37 MLA Agreement Information -->
 							<!-- Visible for asset categories listed in losApplicationResource.properties key: los.creditDecision.mlaSection.assetCategoryIds
 							     Currently: Equipment (1000000003). To enable for additional asset categories, append the ID to that config key. -->
-							<fieldset ng-show="showMlaSection">
+							<fieldset ng-show="asset_catagory=='1000000003'"> <!-- 1.0.0.37 -->
 							<div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" id="mlaSectionDiv">
 								<div class="legend col-lg-12 col-md-12 col-sm-12 col-xs-12">
 									<bean:message bundle="losApplicationResource" key="los.creditDecision.legend.MlaAgreementInfo" />
 								</div>
 								
-								<!-- MLA Number: always auto-populated, always read-only -->
 								<div class="col-lg-2 col-md-2 col-sm-3 col-xs-6">
-									<bean:message bundle="losApplicationResource" key="los.creditDecision.mlaNumber" /><span style="color:red;">*</span>
+									<bean:message bundle="losApplicationResource" key="los.creditDecision.mlaNumber" />
 								</div>
 								<div class="col-lg-2 col-md-2 col-sm-3 col-xs-6">
 									<html:text property="mlaNumber" styleId="mlaNumber" readonly="true" style="width:160px;" />
 								</div>
 								
-								<!-- MLA Date: disable/enable controlled by losApplicationResource.properties key los.creditDecision.mlaDate.editable -->
 								<div class="col-lg-2 col-md-2 col-sm-3 col-xs-6">
-									<bean:message bundle="losApplicationResource" key="los.creditDecision.mlaDate" /><span style="color:red;">*</span>
+									<bean:message bundle="losApplicationResource" key="los.creditDecision.mlaDate" />
 								</div>
 								<div class="col-lg-2 col-md-2 col-sm-3 col-xs-6">
 									<html:text property="mlaDate" styleId="mlaDate" style="width:160px;" />
 								</div>
+								<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12"></div>
 								
-								<!-- Fixed Pro-rata Amount: editable by MKT only -->
 								<div class="col-lg-2 col-md-2 col-sm-3 col-xs-6">
 									<bean:message bundle="losApplicationResource" key="los.creditDecision.fixedProRataAmount" />
 								</div>
@@ -1738,23 +1734,22 @@ basePath =basePath+path+"/";
 									<html:text property="fixedProRataAmount" styleId="fixedProRataAmount" style="width:160px; text-align:right;" onkeypress="return isValidNumber(event);" />
 								</div>
 								
-								<!-- Interim Rent Amount: always auto-populated from inflow, always read-only -->
 								<div class="col-lg-2 col-md-2 col-sm-3 col-xs-6">
 									<bean:message bundle="losApplicationResource" key="los.creditDecision.interimRentAmount" />
 								</div>
 								<div class="col-lg-2 col-md-2 col-sm-3 col-xs-6">
 									<html:text property="interimRentAmount" styleId="interimRentAmount" readonly="true" style="width:160px; text-align:right;" />
 								</div>
+								<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12"></div>
 								
-								<!-- Special Conditions: editable by MKT only -->
 								<div class="col-lg-2 col-md-2 col-sm-3 col-xs-6">
 									<bean:message bundle="losApplicationResource" key="los.creditDecision.specialConditions" />
 								</div>
-								<div class="col-lg-10 col-md-10 col-sm-9 col-xs-6">
-									<html:textarea property="mlaSpecialConditions" styleId="mlaSpecialConditions" rows="3" cols="80" />
+								<div class="col-lg-2 col-md-2 col-sm-3 col-xs-6">
+									<html:textarea property="mlaSpecialConditions" styleId="mlaSpecialConditions" rows='2' cols='40' />
 								</div>
+								<div class="col-lg-8 col-md-8 col-sm-6 col-xs-12"></div>
 								
-								<!-- Authorized Person (Lessee): editable by MKT only -->
 								<div class="col-lg-2 col-md-2 col-sm-3 col-xs-6">
 									<bean:message bundle="losApplicationResource" key="los.creditDecision.authorizedPersonLessee" /><span style="color:red;">*</span>
 								</div>
@@ -1762,7 +1757,6 @@ basePath =basePath+path+"/";
 									<html:text property="authorizedPersonLessee" styleId="authorizedPersonLessee" style="width:160px;" maxlength="100" />
 								</div>
 								
-								<!-- Authorized Person (Lessor): editable by MKT only -->
 								<div class="col-lg-2 col-md-2 col-sm-3 col-xs-6">
 									<bean:message bundle="losApplicationResource" key="los.creditDecision.authorizedPersonLessor" /><span style="color:red;">*</span>
 								</div>
@@ -1770,8 +1764,6 @@ basePath =basePath+path+"/";
 									<html:text property="authorizedPersonLessor" styleId="authorizedPersonLessor" style="width:160px;" maxlength="100" />
 								</div>
 								
-								<!-- hidden field to pass MLA record id on save -->
-								<html:hidden property="mlaAgreementId" styleId="mlaAgreementId" />
 							</div>
 							</fieldset>
 							<!-- add end 1.0.0.37 MLA Agreement Information -->
@@ -2250,3 +2242,4 @@ $(document).ready(function(){
 </logic:notEmpty>
 	//End 1.0.0.24
 </script>
+
