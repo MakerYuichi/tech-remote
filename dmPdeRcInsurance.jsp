@@ -153,7 +153,7 @@ var entityIdVal='<%=session.getAttribute("entityId")%>';
 				<input type="file" id="RC_COPY_FILE" style="width:100%;" />
 				<div style="margin-top:5px;">
 					<input type="button" value="UPLOAD" class="btn btn-primary btn-sm" ng-click="selectRcCopyFile()" style="margin-right:5px;" />
-					<a ng-href="ObjectViewServlet?type=1200000102&ObjectID={{temp_dmId}}&entityId={{entityIdVal}}" target="_blank" class="btn btn-primary btn-sm" style="text-decoration:none;">DOWNLOAD</a>
+					<input type="button" value="DOWNLOAD" class="btn btn-primary btn-sm" ng-click="downloadRcCopy()" />
 				</div>
 			</div>
 		</div>
@@ -164,21 +164,23 @@ var entityIdVal='<%=session.getAttribute("entityId")%>';
 			<input type="button" value="ADD" id = "insuranceAdd" ng-click="addInsuranceDetail()"  style="float:right;margin-right:5px;" class="btn btn-primary btn-sm">
 		</div>
 		<div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
-			<div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" name="scrolltable" style="height: 250px; overflow: auto;">
+			<div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 tglTable" name="scrolltable" style="height: 250px; overflow: auto;">
 				<table style="width: 100% !important;">
 					<tr valign="top" class="list_header">
-						<td style="padding:4px;"><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.insuranceType"/></td>
-						<td style="padding:4px;"><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.insuranceFunded"/></td>
-						<td style="padding:4px;"><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.insuranceCompany"/></td>
-						<td style="padding:4px;width:8%;"><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.year"/></td>
-						<td style="padding:4px;"><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.policyNo"/></td>
-						<td style="padding:4px;"><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.insuranceAmount"/></td>
-						<td style="padding:4px;"><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.startDate"/></td>
-						<td style="padding:4px;"><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.endDate"/></td>
-						<td style="padding:4px;"><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.policyDocument"/></td>
+						<td style="padding:4px;width:3%;white-space:nowrap;"></td>
+						<td style="padding:4px;width:9%;white-space:nowrap;"><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.insuranceType"/></td>
+						<td style="padding:4px;width:9%;white-space:nowrap;"><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.insuranceFunded"/></td>
+						<td style="padding:4px;width:15%;white-space:nowrap;"><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.insuranceCompany"/></td>
+						<td style="padding:4px;width:6%;white-space:nowrap;"><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.year"/></td>
+						<td style="padding:4px;width:12%;white-space:nowrap;"><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.policyNo"/></td>
+						<td style="padding:4px;width:10%;white-space:nowrap;"><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.insuranceAmount"/></td>
+						<td style="padding:4px;width:11%;white-space:nowrap;"><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.startDate"/></td>
+						<td style="padding:4px;width:11%;white-space:nowrap;"><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.endDate"/></td>
+						<td style="padding:4px;width:14%;white-space:nowrap;"><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.policyDocument"/></td>
 					</tr>
 
 					<tr ng-repeat="itr_insObj in insuranceList">
+					   <td style="padding:4px;text-align:center;"><input type="checkbox" ng-model="itr_insObj.SELECT" /></td>
 					   <td style="padding:4px;">
 						   <select id="INSURANCE_TYPE{{$index}}" ng-model="itr_insObj.INSURANCE_TYPE" style="background-color:#ebf3ff;">
 								<option value=""><bean:message bundle="losApplicationResource" key="los.common.select" /></option>
@@ -211,7 +213,7 @@ var entityIdVal='<%=session.getAttribute("entityId")%>';
 						   <!-- 1.0.0.11 Document upload on SAVE / download via ObjectViewServlet -->
 						   <input type="file" id="INS_FILE{{$index}}" style="display:none;" />
 						   <input type="button" value="UPLOAD" class="btn btn-primary btn-sm" ng-click="selectInsFile($index)" style="margin-right:3px;" />
-						   <a ng-href="ObjectViewServlet?type=1200000103&ObjectID={{itr_insObj.INSURANCE_DTL_ID}}&entityId={{entityIdVal}}" target="_blank" class="btn btn-primary btn-sm" style="text-decoration:none;">DOWNLOAD</a>
+						   <input type="button" value="DOWNLOAD" class="btn btn-primary btn-sm" ng-click="downloadInsFile(itr_insObj.INSURANCE_DTL_ID)" />
 					   </td>
 					</tr>
 				</table>
@@ -266,3 +268,4 @@ var entityIdVal='<%=session.getAttribute("entityId")%>';
 <script src="vmenu/js/toggleMenu.js"></script>
 <script src="js/bootstrap.min.js"></script>
 <script src="js/slimscroll.js"></script>
+
