@@ -136,7 +136,7 @@ var entityIdVal='<%=session.getAttribute("entityId")%>';
 			
 			<div class="col-lg-2 col-md-2 col-sm-3 col-xs-6" ><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.hpDetails"/></div>
 			<div class="col-lg-2 col-md-2 col-sm-3 col-xs-6" >
-				<input type="text" id="HP_DETAILS"  ng-model="rcDetails.HP_DETAILS" maxlength="100" />
+				<input type="text" id="HP_DETAILS"  ng-model="rcDetails.HP_DETAILS" maxlength="100" title="{{rcDetails.HP_DETAILS}}" />
 			</div>
 			
 			<div class="col-lg-2 col-md-2 col-sm-3 col-xs-6" ><bean:message bundle="lmsApplicationResource" key="lms.dmPdeRcIns.rmVisit"/></div>
@@ -164,7 +164,7 @@ var entityIdVal='<%=session.getAttribute("entityId")%>';
 			<input type="button" value="ADD" id = "insuranceAdd" ng-click="addInsuranceDetail()"  style="float:right;margin-right:5px;" class="btn btn-primary btn-sm">
 		</div>
 		<div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
-			<div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 tglTable" name="scrolltable" style="height: 250px; overflow: auto;">
+			<div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" name="scrolltable" style="height: 250px; overflow: auto;">
 				<table style="width: 100% !important;">
 					<tr valign="top" class="list_header">
 						<td style="padding:4px;width:3%;white-space:nowrap;"></td>
@@ -193,18 +193,18 @@ var entityIdVal='<%=session.getAttribute("entityId")%>';
 								<option ng-repeat="value in yesNoList" value="{{value.id}}">{{value.name}}</option>
 							</select>
 					   </td>
-					   <td style="padding:4px;"><input type="text" id="INSURANCE_COMPANY{{$index}}" ng-model="itr_insObj.INSURANCE_COMPANY" maxlength="100"/></td>
-					   <td style="padding:4px;"><input type="text" id="YEAR_NO{{$index}}" ng-model="itr_insObj.YEAR_NO" maxlength="4" style="width:60px;" onkeypress="return ((event.keyCode>47 && event.keyCode<58))"/></td>
-					   <td style="padding:4px;"><input type="text" id="INSURANCE_POLICY_NO{{$index}}" ng-model="itr_insObj.INSURANCE_POLICY_NO" maxlength="50"/></td>
-					   <td style="padding:4px;"><input type="text" id="INSURANCE_AMOUNT{{$index}}" ng-model="itr_insObj.INSURANCE_AMOUNT" onkeypress="return ( (event.charCode >= 48 && event.charCode <= 57) || event.charCode == 46 )"/></td>
+					   <td style="padding:4px;"><input type="text" id="INSURANCE_COMPANY{{$index}}" ng-model="itr_insObj.INSURANCE_COMPANY" maxlength="100" title="{{itr_insObj.INSURANCE_COMPANY}}"/></td>
+					   <td style="padding:4px;"><input type="text" id="YEAR_NO{{$index}}" ng-model="itr_insObj.YEAR_NO" maxlength="4" style="width:60px;" title="{{itr_insObj.YEAR_NO}}" onkeypress="return ((event.keyCode>47 && event.keyCode<58))"/></td>
+					   <td style="padding:4px;"><input type="text" id="INSURANCE_POLICY_NO{{$index}}" ng-model="itr_insObj.INSURANCE_POLICY_NO" maxlength="50" title="{{itr_insObj.INSURANCE_POLICY_NO}}"/></td>
+					   <td style="padding:4px;"><input type="text" id="INSURANCE_AMOUNT{{$index}}" ng-model="itr_insObj.INSURANCE_AMOUNT" title="{{itr_insObj.INSURANCE_AMOUNT}}" onkeypress="return ( (event.charCode >= 48 && event.charCode <= 57) || event.charCode == 46 )"/></td>
 					   <td style="padding:4px;">
-						   <input type="text" id="INSURANCE_START_DATE{{$index}}" ng-model="itr_insObj.INSURANCE_START_DATE" maxlength="20" onblur="javascript:checkDateFormat(this,'INSURANCE START DATE');" placeholder="DD-MON-YYYY" />
+						   <input type="text" id="INSURANCE_START_DATE{{$index}}" ng-model="itr_insObj.INSURANCE_START_DATE" maxlength="20" title="{{itr_insObj.INSURANCE_START_DATE}}" onblur="javascript:checkDateFormat(this,'INSURANCE START DATE');" placeholder="DD-MON-YYYY" />
 						   <a href='#' style="text-decoration: none" ng-click="getDateCalender('INSURANCE_START_DATE',$index)"
 						   NAME="INSURANCE_START_DATE_link" ID="INSURANCE_START_DATE_link" title='Calendar' style="text-decoration: none"> <i class="fa fa-calendar" aria-hidden="true" style="margin-top: 6px;" ></i>
 						   </a>
 					   </td>
 					   <td style="padding:4px;">
-						   <input type="text" id="INSURANCE_END_DATE{{$index}}" ng-model="itr_insObj.INSURANCE_END_DATE" maxlength="20" onblur="javascript:checkDateFormat(this,'INSURANCE END DATE');" placeholder="DD-MON-YYYY" />
+						   <input type="text" id="INSURANCE_END_DATE{{$index}}" ng-model="itr_insObj.INSURANCE_END_DATE" maxlength="20" title="{{itr_insObj.INSURANCE_END_DATE}}" onblur="javascript:checkDateFormat(this,'INSURANCE END DATE');" placeholder="DD-MON-YYYY" />
 						   <a href='#' style="text-decoration: none" ng-click="getDateCalender('INSURANCE_END_DATE',$index)"
 						   NAME="INSURANCE_END_DATE_link" ID="INSURANCE_END_DATE_link" title='Calendar' style="text-decoration: none"> <i class="fa fa-calendar" aria-hidden="true" style="margin-top: 6px;" ></i>
 						   </a>
@@ -268,4 +268,3 @@ var entityIdVal='<%=session.getAttribute("entityId")%>';
 <script src="vmenu/js/toggleMenu.js"></script>
 <script src="js/bootstrap.min.js"></script>
 <script src="js/slimscroll.js"></script>
-
