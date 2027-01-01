@@ -1,5 +1,5 @@
 /*<!--+  File NAME 	: invoice_controller.js
- **********************************************************************************************************************************
+ *************************************************************************************************
 -->*/
 var app = angular.module('invoiceDetailsApp', []);
 app.controller('invoiceDetailsCtrl', function($scope, $http,$filter, $window,$rootScope,$location) {
